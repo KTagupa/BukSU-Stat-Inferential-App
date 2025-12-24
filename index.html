@@ -18,7 +18,7 @@
           fontCache: 'global'
         },
         startup: {
-            typeset: true // Changed to true so static math renders on load
+            typeset: true
         }
       };
     </script>
@@ -38,1854 +38,1720 @@
             --danger: #ef4444;
         }
         body {
-            font-family: 'Inter', sans-serif;
             background-color: var(--background);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        .section-card {
-            /* Tailwind classes are dynamically controlled by JS for colors */
-            padding: 1.5rem;
-            border-radius: 1rem;
+        .step-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            transition: background-color 0.5s ease; /* Smooth color transition */
+            border-color: var(--primary-light);
         }
         .btn-primary {
             background-color: var(--primary);
             color: white;
             padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
+            border-radius: 0.375rem;
             font-weight: 600;
-            transition: background-color 0.3s;
+            transition: background-color 0.2s;
         }
         .btn-primary:hover {
             background-color: var(--primary-light);
         }
         .btn-secondary {
-            background-color: #e2e8f0;
-            color: #334155;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            font-weight: 600;
-            transition: background-color 0.3s;
+            background-color: #fff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
         }
         .btn-secondary:hover {
-            background-color: #cbd5e1;
+            background-color: #f3f4f6;
         }
-        
-        /* Wizard Button Styles */
-        .wizard-btn {
-            display: block;
-            width: 100%;
-            padding: 1.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-align: left;
-            background-color: #f1f5f9;
-            border-radius: 0.75rem;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-            color: #1e293b;
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
         }
-        .wizard-btn:hover {
-            border-color: var(--primary);
-            background-color: #eef2ff;
-            color: var(--primary);
-            transform: translateY(-2px);
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Enforce current selected color for visual continuity */
-        .wizard-btn.selected-path {
-            border-color: var(--primary);
-            background-color: var(--primary-light); 
-            color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        /* New Styles for Normality Lab */
+        .lab-box {
+            background: #fff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 1rem;
         }
-        
-        .wizard-btn span {
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
             font-size: 0.9rem;
-            font-weight: 400;
-            color: #475569;
-            display: block;
-            margin-top: 0.25rem;
+            line-height: 1.4;
         }
-
-        .wizard-btn.selected-path span {
-            color: #fff; /* White text for better contrast on colored selection */
+        .checklist-item input {
+            accent-color: var(--primary);
+            width: 1.1em;
+            height: 1.1em;
+            margin-top: 0.15em; /* Align with text top */
         }
-
-
-        .input-group label {
-            font-weight: 500;
-            color: #334155;
-            margin-bottom: 0.25rem;
-            display: block;
-        }
-        .input-group input, .input-group textarea, .input-group select {
-            border: 1px solid #cbd5e1;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            width: 100%;
-            transition: border-color 0.3s;
-        }
-        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
-        }
-        /* Style for the SVG graph container */
-        .distribution-graph {
-            border: 1px solid #e5e7eb;
-            border-radius: 0.5rem;
-            margin-top: 1rem;
-            padding: 0.5rem;
-        }
-        /* Ensure MathJax elements align well */
-        mjx-container {
-            display: inline-block !important;
-            margin: 0;
-            padding: 0;
-            vertical-align: middle;
-        }
-        .text-xl mjx-container { /* Style MathJax larger for the Test Statistic box */
-            font-size: 1.25rem !important; 
-        }
-        .test-panel {
-             display: none; /* Hide all test panels by default */
-        }
-        .test-panel.active {
-             display: block; /* Show the active one */
-        }
-        
-        /* Toast Notification */
-        #toast {
-            visibility: hidden;
-            min-width: 250px;
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            border-radius: 8px;
-            padding: 16px;
-            position: fixed;
-            z-index: 50;
-            left: 50%;
-            bottom: 30px;
-            transform: translateX(-50%);
-            font-size: 14px;
-            opacity: 0;
-            transition: opacity 0.3s, bottom 0.3s;
-        }
-        #toast.show {
-            visibility: visible;
-            opacity: 1;
-            bottom: 50px;
+        /* Editable Label Style */
+        .editable-label {
+            @apply font-bold text-sm text-indigo-700 bg-transparent outline-none w-full border-b border-transparent focus:border-indigo-400 placeholder-indigo-300;
         }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="min-h-screen text-gray-800">
 
-    <header class="text-center mb-10">
-        <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Stat-Ease Analyst</h1>
-        <p class="text-xl text-indigo-600">Statistical Test Selector</p>
-    </header>
+    <!-- Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <h1 class="text-xl font-bold tracking-tight">Stat-Ease Analyst</h1>
+                </div>
+                <div class="hidden md:block text-sm text-indigo-200">Statistical Analysis Wizard</div>
+            </div>
+        </div>
+    </nav>
 
-    <main class="max-w-4xl mx-auto">
-
-        <!-- WIZARD CONTAINER - Initial color is bg-white defined in JS -->
-        <div id="wizard-container" class="section-card bg-white">
+    <main class="max-w-4xl mx-auto px-4 py-8">
+        
+        <!-- Wizard Navigation / Selection -->
+        <div id="wizard-container" class="space-y-6">
             
-            <!-- Step 1: 1-Sample vs 2-Sample -->
-            <div id="step-1" class="wizard-step">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Start Here: What are you comparing?</h2>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showStep(this, 'step-2-one-sample', 'bg-indigo-50')">
-                        Sample vs. Given/Known Value
-                        <span>e.g., Is the average height of my class (my sample) different from the known national average (a given value)?</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showStep(this, 'step-2-two-sample', 'bg-indigo-50')">
-                        Comparing Two Groups
-                        <span>e.g., Does Group A (sample 1) have a different average height than Group B (sample 2)?</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- === ONE-SAMPLE WIZARD PATH === -->
-            
-            <!-- Step 2 (One Sample): Data Type -->
-            <div id="step-2-one-sample" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">One-Sample Test: What kind of data?</h2>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showStep(this, 'step-3-numeric', 'bg-green-50')">
-                        Quantitative (Mean)
-                        <span>e.g., Heights, weights, test scores, temperature. (You want to test a mean, $\mu$)</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-one-sample-proportion')">
-                        Qualitative (Proportion)
-                        <span>e.g., Pass/Fail, Yes/No, Red/Green. (You want to test a proportion, $p$)</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-1', 'bg-white')">&larr; Back</button>
-            </div>
-
-            <!-- Step 3 (One Sample, Numeric): Normality -->
-            <div id="step-3-numeric" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">One-Sample Quantitative: Is your data approximately normal?</h2>
-                <p class="text-sm text-gray-500 mb-4">(If $n \ge 30$, you can usually assume normality by the Central Limit Theorem. If $n < 30$, your data should look "bell-shaped".)</p>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showStep(this, 'step-4-numeric-normal', 'bg-yellow-50')">
-                        Yes (or $n \ge 30$)
-                        <span>Use a parametric test (Z-test or t-test).</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-sign-test')">
-                        No (or $n < 30$ and data is skewed)
-                        <span>Use a non-parametric test (Sign Test).</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-2-one-sample', 'bg-indigo-50')">&larr; Back</button>
-            </div>
-
-            <!-- Step 4 (One Sample, Numeric, Normal): Pop SD Known? -->
-            <div id="step-4-numeric-normal" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">One-Sample Quantitative (Normal): Is the population standard deviation ($\sigma$) known?</h2>
-                <p class="text-sm text-gray-500 mb-4">(This is rare. You almost always use the *sample* standard deviation, $s$.)</p>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showTest('test-one-sample-z')">
-                        Yes, I know the true population $\sigma$
-                        <span>(e.g., from a standardized test manual) &rarr; One-Sample Z-Test</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-one-sample-t')">
-                        No, I will use the sample's $\sigma$ (called $s$)
-                        <span>(This is the most common case) &rarr; One-Sample t-Test</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-3-numeric', 'bg-green-50')">&larr; Back</button>
-            </div>
-
-            <!-- === TWO-SAMPLE WIZARD PATH === -->
-
-            <!-- Step 2 (Two Sample): Independent or Paired? -->
-            <div id="step-2-two-sample" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Two-Sample Test: Are the groups independent or paired?</h2>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showStep(this, 'step-3-independent', 'bg-green-50')">
-                        Independent
-                        <span>Two separate groups (e.g., Men vs. Women, Control Group vs. Treatment Group). Sample sizes can be different.</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showStep(this, 'step-3-paired', 'bg-green-50')">
-                        Paired
-                        <span>One group measured twice (e.g., Before vs. After) or matched pairs (e.g., Husbands vs. Wives). Sample sizes MUST be equal.</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-1', 'bg-white')">&larr; Back</button>
-            </div>
-
-            <!-- Step 3 (Two Sample, Independent): Data Type -->
-            <div id="step-3-independent" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Two Independent Samples: What kind of data?</h2>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showStep(this, 'step-4-independent-numeric', 'bg-yellow-50')">
-                        Quantitative (Mean)
-                        <span>Comparing the means of two groups (e.g., $\mu_1$ vs $\mu_2$).</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-two-sample-proportion')">
-                        Qualitative (Proportion)
-                        <span>Comparing proportions of two groups (e.g., $p_1$ vs $p_2$).</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-2-two-sample', 'bg-indigo-50')">&larr; Back</button>
-            </div>
-
-            <!-- Step 4 (Two Sample, Independent, Numeric): Normality -->
-            <div id="step-4-independent-numeric" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Two Independent Samples (Quantitative): Is data approximately normal in both groups?</h2>
-                <p class="text-sm text-gray-500 mb-4">(If $n_1 \ge 30$ and $n_2 \ge 30$, you can usually assume normality.)</p>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showStep(this, 'step-5-independent-normal', 'bg-purple-50')">
-                        Yes (or $n_1, n_2 \ge 30$)
-                        <span>Use a parametric test (Z-test or t-test).</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-mann-whitney')">
-                        No (or $n < 30$ and data is skewed)
-                        <span>Use a non-parametric test (Mann-Whitney U Test).</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-3-independent', 'bg-green-50')">&larr; Back</button>
-            </div>
-
-            <!-- Step 5 (Two Sample, Independent, Numeric, Normal): Pop SD Known? -->
-            <div id="step-5-independent-normal" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Two Independent Samples (Normal, Quantitative): Are the population $\sigma_1$ and $\sigma_2$ known?</h2>
-                <p class="text-sm text-gray-500 mb-4">(Again, this is rare. You almost always use the sample $s_1$ and $s_2$.)</p>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showTest('test-two-sample-z')">
-                        Yes, I know the true population $\sigma_1$ and $\sigma_2$
-                        <span>&rarr; Two-Sample Z-Test</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-two-sample-t')">
-                        No, I will use the sample $s_1$ and $s_2$
-                        <span>(This is the most common case) &rarr; Independent Two-Sample t-Test</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-4-independent-numeric', 'bg-yellow-50')">&larr; Back</button>
-            </div>
-
-            <!-- Step 3 (Two Sample, Paired): Normality -->
-            <div id="step-3-paired" class="wizard-step hidden">
-                <h2 class="text-2xl font-bold mb-6 text-gray-800">Two Paired Samples: Are the *differences* approximately normal?</h2>
-                <p class="text-sm text-gray-500 mb-4">(Find the difference for each pair. If $n_{\text{pairs}} \ge 30$ or the differences look bell-shaped, answer "Yes".)</p>
-                <div class="space-y-4">
-                    <button class="wizard-btn" onclick="showTest('test-paired-t')">
-                        Yes (or $n_{\text{pairs}} \ge 30$)
-                        <span>Use a parametric test. &rarr; Paired Sample t-Test</span>
-                    </button>
-                    <button class="wizard-btn" onclick="showTest('test-wilcoxon-paired')">
-                        No (or $n_{\text{pairs}} < 30$ and differences are skewed)
-                        <span>Use a non-parametric test. &rarr; Wilcoxon Signed-Rank Test (Paired)</span>
-                    </button>
-                </div>
-                <button class="btn-secondary mt-6" onclick="showStep(null, 'step-2-two-sample', 'bg-indigo-50')">&larr; Back</button>
-            </div>
-
-
-        </div> <!-- End Wizard Container -->
-
-
-        <!-- TEST CALCULATOR CONTAINER -->
-        <div id="test-container" class="hidden mt-8">
-            <button class="btn-secondary mb-4" onclick="resetWizard()">&larr; Back to Test Selector</button>
-
-            <!-- All test panels go here -->
-
-            <!-- === ONE-SAMPLE t-TEST === -->
-            <div id="test-one-sample-t" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-2 text-gray-800">One-Sample t-Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 1 Sample, Quantitative Data, Normal, Population $\sigma$ UNKNOWN.</p>
+            <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-indigo-500">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Select Your Analysis</h2>
+                <p class="text-gray-600 mb-6">Choose the design that matches your data to configure the appropriate statistical test.</p>
                 
-                <div class="input-group mb-4">
-                    <label for="t1-data">Sample Data (X):</label>
-                    <textarea id="t1-data" rows="3" placeholder="e.g., 12.1, 13.5, 11.8, 14.0, 12.9" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-4">
-                    <label for="t1-hypothesized-mean">Hypothesized Population Mean (&mu;₀):</label>
-                    <input type="number" id="t1-hypothesized-mean" value="12.0" step="0.1">
-                </div>
-                
-                <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="t1-h0-symbol">Null Hypothesis ($H_0$): &mu;</label>
-                        <select id="t1-h0-symbol" class="h-10"></select>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Option 1: One Sample -->
+                    <div onclick="setMode('one-sample')" class="step-card bg-gray-50 border border-gray-200 p-5 rounded-lg text-left">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="bg-indigo-100 text-indigo-700 p-2 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            </span>
+                            <h3 class="font-bold text-lg text-gray-800">One Sample</h3>
+                        </div>
+                        <p class="text-sm text-gray-500">Compare a single group against a known mean, median, or proportion.</p>
                     </div>
-                    <div class="input-group flex-1">
-                        <label for="t1-ha-symbol">Alternative Hypothesis ($H_1$): &mu;</label>
-                        <select id="t1-ha-symbol" class="h-10" onchange="updateH0Symbols('t1', 'μ', 'μ₀')">
-                            <option value="!=" selected>H₁: &mu; &ne; &mu;₀ (Two-Tailed)</option>
-                            <option value="<">H₁: &mu; < &mu;₀ (Left-Tailed)</option>
-                            <option value=">">H₁: &mu; > &mu;₀ (Right-Tailed)</option>
+
+                    <!-- Option 2: Two Samples -->
+                    <div onclick="setMode('two-sample')" class="step-card bg-gray-50 border border-gray-200 p-5 rounded-lg text-left">
+                         <div class="flex items-center gap-3 mb-2">
+                            <span class="bg-indigo-100 text-indigo-700 p-2 rounded-full">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                            </span>
+                            <h3 class="font-bold text-lg text-gray-800">Two Samples</h3>
+                        </div>
+                        <p class="text-sm text-gray-500">Compare two groups (Independent or Paired/Repeated Measures).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DYNAMIC INPUT FORM -->
+            <div id="test-form" class="hidden bg-white rounded-lg shadow-md p-6 animate-fade-in border-t-4 border-indigo-600">
+                <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                    <h3 id="form-title" class="text-xl font-bold text-gray-800">Configuration</h3>
+                    <button onclick="resetApp()" class="text-xs text-red-500 hover:text-red-700 font-semibold uppercase tracking-wide">Start Over</button>
+                </div>
+
+                <!-- One Sample Inputs -->
+                <div id="one-sample-inputs" class="hidden space-y-5">
+                    
+                    <!-- 1. Data Type Selector (Numeric vs Proportion) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Data Type</label>
+                        <div class="flex gap-4">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="radio" name="os_data_type" value="numeric" checked onchange="toggleOneSampleInputs()" class="text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-800">Numeric (Mean/Median)</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="radio" name="os_data_type" value="proportion" onchange="toggleOneSampleInputs()" class="text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-800">Proportion (Success/Total)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Panel A: Numeric Inputs (Mean/Median) -->
+                    <div id="os-numeric-panel" class="space-y-5">
+                        <div class="grid grid-cols-1 gap-4">
+                            <!-- Data Input -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Sample Data</label>
+                                <textarea id="sample-data-1" rows="3" class="w-full border border-gray-300 rounded-md p-2 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Paste data here (e.g., from Excel). Separated by commas, spaces, or newlines."></textarea>
+                            </div>
+
+                            <!-- Normality Check (Interactive Lab) -->
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="block text-sm font-semibold text-gray-700">Normality Assumption</label>
+                                    <span id="normality-status-1" class="text-xs font-bold px-2 py-1 rounded bg-gray-200 text-gray-600">Decision Pending</span>
+                                </div>
+                                <button onclick="launchNormalityLab('one-sample')" class="btn-secondary w-full text-sm flex items-center justify-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                                    Check Data Distribution
+                                </button>
+                                <!-- Hidden State -->
+                                <input type="hidden" id="normality-1" value="pending">
+                            </div>
+
+                            <div class="md:w-1/3">
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Test Value ($H_0$)</label>
+                                <input type="number" id="h0-value" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g. 50">
+                                <p class="text-xs text-gray-500 mt-1">Hypothesized Mean/Median</p>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Non-Parametric Selection (Visible if Non-Normal chosen) -->
+                        <div id="np-1-options" class="hidden bg-indigo-50 p-3 rounded border border-indigo-200 animate-fade-in">
+                            <div class="flex items-start gap-3">
+                                <div class="mt-1 text-indigo-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" /></svg>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-indigo-900 mb-1">Non-Parametric Test Selected</label>
+                                    <p class="text-xs text-indigo-800 mb-2">Since data is not normal, choose which test to run:</p>
+                                    <div class="flex gap-4">
+                                        <label class="inline-flex items-center cursor-pointer">
+                                            <input type="radio" name="np1_type" value="wilcoxon" checked class="text-indigo-600 focus:ring-indigo-500">
+                                            <span class="ml-2 text-sm text-gray-800 font-medium">Wilcoxon Signed-Rank (Recommended)</span>
+                                        </label>
+                                        <label class="inline-flex items-center cursor-pointer">
+                                            <input type="radio" name="np1_type" value="sign" class="text-indigo-600 focus:ring-indigo-500">
+                                            <span class="ml-2 text-sm text-gray-800 font-medium">Sign Test</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel B: Proportion Inputs -->
+                    <div id="os-proportion-panel" class="hidden space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Number of Successes ($x$)</label>
+                                <input type="number" id="prop-x" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g. 45">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Sample Size ($n$)</label>
+                                <input type="number" id="prop-n" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g. 100">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Hypothesized Prop ($P_0$)</label>
+                                <input type="number" id="prop-p0" step="0.01" max="1" min="0" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g. 0.50">
+                                <p class="text-xs text-gray-500 mt-1">Enter as decimal (0.50)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hypothesis Direction (Shared) -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Alternative Hypothesis ($H_1$)</label>
+                        <select id="tail-1" class="w-full border border-gray-300 rounded-md p-2 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="two-sided">Two-Tailed (Difference $\ne H_0$)</option>
+                            <option value="greater">Right-Tailed (Actual $> H_0$)</option>
+                            <option value="less">Left-Tailed (Actual $< H_0$)</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Two Sample Inputs -->
+                <div id="two-sample-inputs" class="hidden space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Relationship</label>
+                        <div class="flex gap-4 mt-2">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="radio" name="rel_type" value="independent" checked onchange="toggleTwoSampleLabels()" class="text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-800">Independent</span>
+                            </label>
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="radio" name="rel_type" value="paired" onchange="toggleTwoSampleLabels()" class="text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-800">Paired</span>
+                            </label>
+                        </div>
+                    </div>
+
+                     <!-- Data Entry Mode Switch (Only for Independent) -->
+                    <div id="input-mode-switch" class="flex justify-center mb-2">
+                        <div class="bg-gray-100 p-1 rounded-lg inline-flex shadow-inner">
+                            <button onclick="setInputMode('separate')" id="mode-separate" class="px-3 py-1.5 rounded-md text-xs font-bold transition bg-white text-indigo-600 shadow-sm">Separate Lists</button>
+                            <button onclick="setInputMode('columns')" id="mode-columns" class="px-3 py-1.5 rounded-md text-xs font-bold transition text-gray-500 hover:text-gray-900">2-Column Table</button>
+                        </div>
+                    </div>
+
+                    <!-- MODE A: Separate Lists -->
+                    <div id="input-mode-separate" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <div class="bg-indigo-50 p-1 rounded-md mb-2">
+                                <input type="text" id="name-group-1" value="Group 1" class="editable-label" placeholder="Group 1 Name">
+                            </div>
+                            <textarea id="sample-data-2a" rows="6" class="w-full border border-gray-300 rounded-md p-2 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g., 10, 15, 12..."></textarea>
+                        </div>
+                        <div>
+                             <div class="bg-indigo-50 p-1 rounded-md mb-2">
+                                <input type="text" id="name-group-2" value="Group 2" class="editable-label" placeholder="Group 2 Name">
+                            </div>
+                            <textarea id="sample-data-2b" rows="6" class="w-full border border-gray-300 rounded-md p-2 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="e.g., 9, 11, 14..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- MODE B: Columns -->
+                    <div id="input-mode-columns" class="hidden">
+                        <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                             <div class="mb-4">
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Paste Raw Data (Two Columns)</label>
+                                <textarea id="raw-column-data" class="w-full h-48 p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none font-mono text-sm resize-none bg-gray-50" placeholder="Value   Group&#10;12.5    Control&#10;14.2    Control&#10;9.8     Treatment&#10;..."></textarea>
+                             </div>
+                             <div class="grid grid-cols-2 gap-6 bg-gray-50 p-4 rounded-lg border border-gray-100">
+                                <div>
+                                  <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-1">Value Column</label>
+                                  <select id="col-val-idx" class="w-full border border-gray-300 rounded-md p-2 bg-white text-sm focus:ring-indigo-500 focus:border-indigo-500" onchange="syncColumnSelects('col-val-idx')">
+                                      <option value="0" selected>Column 1 (First)</option>
+                                      <option value="1">Column 2 (Second)</option>
+                                  </select>
+                                </div>
+                                <div>
+                                  <label class="text-xs font-bold text-gray-500 uppercase tracking-wide block mb-1">Group Column</label>
+                                  <select id="col-group-idx" class="w-full border border-gray-300 rounded-md p-2 bg-white text-sm focus:ring-indigo-500 focus:border-indigo-500" onchange="syncColumnSelects('col-group-idx')">
+                                      <option value="0">Column 1 (First)</option>
+                                      <option value="1" selected>Column 2 (Second)</option>
+                                  </select>
+                                </div>
+                             </div>
+                         </div>
+                    </div>
+
+                     <!-- Normality Check (Interactive Lab) -->
+                     <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-sm font-semibold text-gray-700">Normality Assumption</label>
+                            <span id="normality-status-2" class="text-xs font-bold px-2 py-1 rounded bg-gray-200 text-gray-600">Decision Pending</span>
+                        </div>
+                        <button onclick="launchNormalityLab('two-sample')" class="btn-secondary w-full text-sm flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                            Check Data Distribution
+                        </button>
+                        <!-- Hidden State -->
+                        <input type="hidden" id="normality-2" value="pending">
+                    </div>
+
+                    <!-- Homogeneity Check (Hidden for Paired) -->
+                    <div id="homogeneity-section" class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-sm font-semibold text-gray-700">Homogeneity of Variance</label>
+                            <span id="homogeneity-status" class="text-xs font-bold px-2 py-1 rounded bg-gray-200 text-gray-600">Decision Pending</span>
+                        </div>
+                        <button onclick="launchHomogeneityLab()" class="btn-secondary w-full text-sm flex items-center justify-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                            Check Homogeneity
+                        </button>
+                        <!-- Hidden State: default equal-var -->
+                        <input type="hidden" id="homogeneity-decision" value="equal-var">
+                    </div>
+
+                    <!-- Hypothesis Direction Two Sample -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Alternative Hypothesis ($H_1$)</label>
+                        <select id="tail-2" class="w-full border border-gray-300 rounded-md p-2 bg-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="two-sided">Two-Tailed (Difference $\ne$ 0)</option>
+                            <option value="greater">Right-Tailed (Group 1 > Group 2)</option>
+                            <option value="less">Left-Tailed (Group 1 < Group 2)</option>
                         </select>
                     </div>
                 </div>
 
-                <button onclick="calculateOneSampleT()" class="btn-primary w-full">Calculate One-Sample t-test</button>
-                <div id="one-sample-t-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
+                <!-- Action Button -->
+                <div class="mt-8 pt-4 border-t border-gray-100">
+                    <button onclick="runAnalysis()" class="w-full md:w-auto btn-primary shadow-lg flex justify-center items-center gap-2 text-lg px-8">
+                        <span>Run Statistical Analysis</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </button>
+                    <p id="error-msg" class="text-red-500 text-sm mt-3 hidden font-medium bg-red-50 p-2 rounded border border-red-200"></p>
+                </div>
             </div>
 
-            <!-- === ONE-SAMPLE Z-TEST === -->
-            <div id="test-one-sample-z" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-2 text-gray-800">One-Sample Z-Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 1 Sample, Quantitative Data, Normal, Population $\sigma$ KNOWN.</p>
-                
-                <div class="input-group mb-4">
-                    <label for="z1-data">Sample Data (X):</label>
-                    <textarea id="z1-data" rows="3" placeholder="e.g., 12.1, 13.5, 11.8, 14.0, 12.9" class="resize-none"></textarea>
-                </div>
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="input-group">
-                        <label for="z1-hypothesized-mean">Hypothesized Mean (&mu;₀):</label>
-                        <input type="number" id="z1-hypothesized-mean" value="12.0" step="0.1">
+            <!-- NORMALITY LAB MODAL -->
+            <div id="normality-lab-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-75 overflow-y-auto h-full w-full z-50">
+                <div class="relative top-10 mx-auto p-5 border w-full max-w-5xl shadow-lg rounded-md bg-white mb-10">
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <h3 class="text-xl font-bold text-gray-900">Distribution Analysis Lab</h3>
+                        <button onclick="closeModal('normality-lab-modal')" class="text-gray-500 hover:text-gray-700">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
                     </div>
-                    <div class="input-group">
-                        <label for="z1-pop-sd">Population SD (&sigma;):</label>
-                        <input type="number" id="z1-pop-sd" value="1.0" step="0.01">
+                    
+                    <div class="mt-4">
+                        <div class="bg-blue-50 p-4 rounded border border-blue-100 mb-6 text-sm">
+                            <p class="font-bold text-blue-800 mb-2">Instructions:</p>
+                            <p class="text-blue-900 mb-3">Review the checklists below. Use these standardized ranges as a guide to decide if your data is "Normal Enough" for parametric tests.</p>
+                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-3 rounded border border-blue-200">
+                                <div>
+                                    <span class="block text-xs font-bold text-gray-500 uppercase mb-1">Skewness Guide</span>
+                                    <ul class="space-y-1 text-xs">
+                                        <li class="flex items-center gap-2"><span class="w-16 font-mono font-bold text-green-700">-1 to +1</span> <span>Very close to normal</span></li>
+                                        <li class="flex items-center gap-2"><span class="w-16 font-mono font-bold text-yellow-600">-2 to +2</span> <span>Acceptable approximation</span></li>
+                                        <li class="flex items-center gap-2"><span class="w-16 font-mono font-bold text-red-600">Outside ±2</span> <span>Strong deviation</span></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block text-xs font-bold text-gray-500 uppercase mb-1">Excess Kurtosis Guide</span>
+                                    <ul class="space-y-1 text-xs">
+                                        <li class="flex items-center gap-2"><span class="w-16 font-mono font-bold text-green-700">-1 to +1</span> <span>Very close to normal</span></li>
+                                        <li class="flex items-center gap-2"><span class="w-16 font-mono font-bold text-yellow-600">-2 to +2</span> <span>Acceptable approximation</span></li>
+                                        <li class="flex items-center gap-2"><span class="w-16 font-mono font-bold text-red-600">Outside ±2</span> <span>Clear deviation</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="lab-content" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
                     </div>
-                </div>
-                
-                <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="z1-h0-symbol">Null Hypothesis ($H_0$): &mu;</label>
-                        <select id="z1-h0-symbol" class="h-10"></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="z1-ha-symbol">Alternative Hypothesis ($H_1$): &mu;</label>
-                        <select id="z1-ha-symbol" class="h-10" onchange="updateH0Symbols('z1', 'μ', 'μ₀')">
-                            <option value="!=" selected>H₁: &mu; &ne; &mu;₀ (Two-Tailed)</option>
-                            <option value="<">H₁: &mu; < &mu;₀ (Left-Tailed)</option>
-                            <option value=">">H₁: &mu; > &mu;₀ (Right-Tailed)</option>
-                        </select>
-                    </div>
-                </div>
 
-                <button onclick="calculateOneSampleZ()" class="btn-primary w-full">Calculate One-Sample Z-test</button>
-                <div id="one-sample-z-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
+                    <div class="mt-6 pt-4 border-t flex justify-end gap-3 bg-gray-50 p-4 -mx-5 -mb-5 rounded-b-md">
+                        <div class="text-sm text-gray-500 self-center mr-auto italic">Based on your analysis above:</div>
+                        <button onclick="finalizeNormality(true)" class="btn-primary bg-green-600 hover:bg-green-700">Conclude: Normal</button>
+                        <button onclick="finalizeNormality(false)" class="btn-primary bg-indigo-600 hover:bg-indigo-700">Conclude: Not Normal</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- === ONE-SAMPLE PROPORTION TEST === -->
-            <div id="test-one-sample-proportion" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-2 text-gray-800">One-Sample Proportion Z-Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 1 Sample, Qualitative Data.</p>
-                
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="input-group">
-                        <label for="p1-successes">Number of Successes ($x$):</label>
-                        <input type="number" id="p1-successes" value="60" step="1">
+            <!-- HOMOGENEITY LAB MODAL (NEW) -->
+            <div id="homogeneity-lab-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-75 overflow-y-auto h-full w-full z-50">
+                <div class="relative top-20 mx-auto p-5 border w-full max-w-4xl shadow-lg rounded-md bg-white">
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <h3 class="text-xl font-bold text-gray-900">Homogeneity of Variance Check</h3>
+                        <button onclick="closeModal('homogeneity-lab-modal')" class="text-gray-500 hover:text-gray-700">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
                     </div>
-                    <div class="input-group">
-                        <label for="p1-n">Sample Size ($n$):</label>
-                        <input type="number" id="p1-n" value="100" step="1">
-                    </div>
-                </div>
-                <div class="input-group mb-4">
-                    <label for="p1-hypothesized-p">Hypothesized Proportion ($p_0$):</label>
-                    <input type="number" id="p1-hypothesized-p" value="0.5" step="0.01" min="0" max="1">
-                </div>
-                
-                <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="p1-h0-symbol">Null Hypothesis ($H_0$): $p$</label>
-                        <select id="p1-h0-symbol" class="h-10"></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="p1-ha-symbol">Alternative Hypothesis ($H_1$): $p$</label>
-                        <select id="p1-ha-symbol" class="h-10" onchange="updateH0Symbols('p1', 'p', 'p₀')">
-                            <option value="!=" selected>H₁: $p \ne p_0$ (Two-Tailed)</option>
-                            <option value="<">H₁: $p < p_0$ (Left-Tailed)</option>
-                            <option value=">">H₁: $p > p_0$ (Right-Tailed)</option>
-                        </select>
-                    </div>
-                </div>
 
-                <button onclick="calculateOneSampleProportion()" class="btn-primary w-full">Calculate One-Sample Proportion Test</button>
-                <div id="one-sample-proportion-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
-            </div>
-            
-            <!-- === SIGN TEST === -->
-            <div id="test-sign-test" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-2 text-gray-800">One-Sample Sign Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 1 Sample, Quantitative Data, NOT Normal. This test checks the *median*.</p>
-                
-                <div class="input-group mb-4">
-                    <label for="sign-data">Sample Data (X):</label>
-                    <textarea id="sign-data" rows="3" placeholder="e.g., 5, 8, 3, 10, 4, 9" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-4">
-                    <label for="sign-hypothesized-median">Hypothesized Population Median:</label>
-                    <input type="number" id="sign-hypothesized-median" value="5" step="0.1">
-                </div>
-                
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="sign-h0-symbol">Null Hypothesis ($H_0$)</label>
-                        <select id="sign-h0-symbol" class="h-10 bg-gray-100" readonly disabled></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="sign-ha-symbol">Alternative Hypothesis ($H_1$)</label>
-                        <select id="sign-ha-symbol" class="h-10" onchange="updateNonParamH0('sign', 'Median', 'Median₀')">
-                            <option value="!=" selected>H₁: Median $\ne$ Median₀</option>
-                            <option value="<">H₁: Median $<$ Median₀</option>
-                            <option value=">">H₁: Median $>$ Median₀</option>
-                        </select>
-                    </div>
-                </div>
+                    <div class="mt-4 space-y-6">
+                        <p class="text-sm text-gray-600 bg-blue-50 p-3 rounded border border-blue-100">
+                            <strong>Instructions:</strong> Use the boxplots and standard deviation comparisons to check if the groups have similar variability. If variances are roughly equal, we use the standard t-test. If not, we use Welch's t-test.
+                        </p>
+                        
+                        <!-- Visualization Control -->
+                        <div class="flex justify-end">
+                            <label class="flex items-center cursor-pointer text-sm text-gray-600 hover:text-indigo-600 bg-gray-50 px-3 py-1.5 rounded border border-gray-200 transition">
+                                <input type="checkbox" id="alignMedianCheck" class="mr-2 h-4 w-4 text-indigo-600" onchange="toggleBoxplotAlign()">
+                                <span>Center on Median (Compare Spread Only)</span>
+                            </label>
+                        </div>
 
-                <button onclick="calculateSignTest()" class="btn-primary w-full">Calculate Sign Test</button>
-                <div id="sign-test-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
+                        <!-- Visualization Area -->
+                        <div id="homogeneity-viz" class="border p-4 rounded bg-gray-50">
+                            <!-- JS Injected Boxplots -->
+                        </div>
+
+                        <!-- Analysis Grid -->
+                        <div id="homogeneity-stats-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                             <!-- JS Injected Stats -->
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t flex justify-end gap-3 bg-gray-50 p-4 -mx-5 -mb-5 rounded-b-md">
+                         <div class="text-sm text-gray-500 self-center mr-auto italic">Based on checklist:</div>
+                        <button onclick="finalizeHomogeneity('equal-var')" class="btn-primary bg-green-600 hover:bg-green-700">Assume Equal Variances</button>
+                        <button onclick="finalizeHomogeneity('unequal-var')" class="btn-primary bg-indigo-600 hover:bg-indigo-700">Assume Unequal Variances</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- === TWO-SAMPLE t-TEST === -->
-            <div id="test-two-sample-t" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-4 text-gray-800">Independent Two-Sample t-test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 2 Independent Samples, Quantitative Data, Normal, Population $\sigma$s UNKNOWN.</p>
-                
-                <div class="input-group mb-4">
-                    <label for="t2-sample1-data">Sample 1 Data ($X_1$):</label>
-                    <textarea id="t2-sample1-data" rows="3" placeholder="e.g., 5, 6, 7, 8, 9" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-6">
-                    <label for="t2-sample2-data">Sample 2 Data ($X_2$):</label>
-                    <textarea id="t2-sample2-data" rows="3" placeholder="e.g., 7, 8, 9, 10, 11" class="resize-none"></textarea>
-                </div>
-                
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="t2-h0-symbol">Null Hypothesis ($H_0$): $\mu_1$</label>
-                        <select id="t2-h0-symbol" class="h-10"></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="t2-ha-symbol">Alternative Hypothesis ($H_1$): $\mu_1$</label>
-                        <select id="t2-ha-symbol" class="h-10" onchange="updateH0Symbols('t2', 'μ₁', 'μ₂')">
-                            <option value="!=" selected>H₁: $\mu_1 \ne \mu_2$ (Two-Tailed)</option>
-                            <option value="<">H₁: $\mu_1 < \mu_2$ (Left-Tailed)</option>
-                            <option value=">">H₁: $\mu_1 > \mu_2$ (Right-Tailed)</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <button onclick="calculateTwoSampleT()" class="btn-primary w-full">Calculate Two-Sample t-test</button>
-                <div id="two-sample-t-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
-            </div>
-            
-            <!-- === TWO-SAMPLE Z-TEST === -->
-            <div id="test-two-sample-z" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-4 text-gray-800">Independent Two-Sample Z-test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 2 Independent Samples, Quantitative Data, Normal, Population $\sigma$s KNOWN.</p>
-                
-                <div class="input-group mb-4">
-                    <label for="z2-sample1-data">Sample 1 Data ($X_1$):</label>
-                    <textarea id="z2-sample1-data" rows="3" placeholder="e.g., 5, 6, 7, 8, 9" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-4">
-                    <label for="z2-sample2-data">Sample 2 Data ($X_2$):</label>
-                    <textarea id="z2-sample2-data" rows="3" placeholder="e.g., 7, 8, 9, 10, 11" class="resize-none"></textarea>
-                </div>
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="input-group">
-                        <label for="z2-pop-sd1">Population SD 1 ($\sigma_1$):</label>
-                        <input type="number" id="z2-pop-sd1" value="1.0" step="0.01">
-                    </div>
-                      <div class="input-group">
-                        <label for="z2-pop-sd2">Population SD 2 ($\sigma_2$):</label>
-                        <input type="number" id="z2-pop-sd2" value="1.0" step="0.01">
-                    </div>
-                </div>
+            <!-- RESULTS SECTION -->
+            <div id="results-area" class="hidden pb-12 animate-fade-in">
+                <!-- Result Card -->
+                <div class="bg-white rounded-lg shadow-lg border-t-4 border-indigo-600 overflow-hidden">
+                    <div class="p-6">
+                        <!-- Header -->
+                        <div class="flex flex-col md:flex-row justify-between md:items-start gap-4 mb-6">
+                            <div>
+                                <h3 id="res-test-name" class="text-2xl font-bold text-gray-800">Test Name</h3>
+                                <p id="res-test-desc" class="text-sm text-gray-500 italic">Description of the test performed.</p>
+                            </div>
+                            <div id="res-badge" class="self-start px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-gray-100 text-gray-600 shadow-sm border border-gray-200">
+                                Result Status
+                            </div>
+                        </div>
 
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="z2-h0-symbol">Null Hypothesis ($H_0$): $\mu_1$</label>
-                        <select id="z2-h0-symbol" class="h-10"></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="z2-ha-symbol">Alternative Hypothesis ($H_1$): $\mu_1$</label>
-                        <select id="z2-ha-symbol" class="h-10" onchange="updateH0Symbols('z2', 'μ₁', 'μ₂')">
-                            <option value="!=" selected>H₁: $\mu_1 \ne \mu_2$ (Two-Tailed)</option>
-                            <option value="<">H₁: $\mu_1 < \mu_2$ (Left-Tailed)</option>
-                            <option value=">">H₁: $\mu_1 > \mu_2$ (Right-Tailed)</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <button onclick="calculateTwoSampleZ()" class="btn-primary w-full">Calculate Two-Sample Z-test</button>
-                <div id="two-sample-z-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
-            </div>
-            
-            <!-- === PAIRED t-TEST === -->
-            <div id="test-paired-t" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-4 text-gray-800">Paired Sample t-Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 2 Paired Samples, Quantitative Data, Normal Differences. (Data rows must match up).</p>
-                
-                <div class="input-group mb-4">
-                    <label for="tp-sample1-data">Sample 1 Data (e.g., Before):</label>
-                    <textarea id="tp-sample1-data" rows="3" placeholder="e.g., 10, 12, 15, 11" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-6">
-                    <label for="tp-sample2-data">Sample 2 Data (e.g., After):</label>
-                    <textarea id="tp-sample2-data" rows="3" placeholder="e.g., 12, 13, 15, 14" class="resize-none"></textarea>
-                </div>
-                
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="tp-h0-symbol">Null Hypothesis ($H_0$): $\mu_{\text{diff}}$</label>
-                        <select id="tp-h0-symbol" class="h-10"></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="tp-ha-symbol">Alternative Hypothesis ($H_1$): $\mu_{\text{diff}}$</label>
-                        <select id="tp-ha-symbol" class="h-10" onchange="updateH0Symbols('tp', 'μ_diff', '0')">
-                            <option value="!=" selected>H₁: $\mu_{\text{diff}} \ne 0$ (Two-Tailed)</option>
-                            <option value="<">H₁: $\mu_{\text{diff}} < 0$ (Left-Tailed)</option>
-                            <option value=">">H₁: $\mu_{\text{diff}} > 0$ (Right-Tailed)</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <button onclick="calculatePairedT()" class="btn-primary w-full">Calculate Paired t-test</button>
-                <div id="paired-t-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
-            </div>
-            
-            <!-- === TWO-SAMPLE PROPORTION TEST === -->
-            <div id="test-two-sample-proportion" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-2 text-gray-800">Two-Sample Proportion Z-Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 2 Independent Samples, Qualitative Data.</p>
-                
-                <div class="grid grid-cols-2 gap-4 mb-4">
-                    <div class="input-group p-3 bg-gray-50 rounded-lg">
-                        <label>Sample 1 ($X_1, n_1$):</label>
-                        <input type="number" id="p2-successes1" placeholder="Successes (x₁)" class="mb-2">
-                        <input type="number" id="p2-n1" placeholder="Sample Size (n₁)">
-                    </div>
-                      <div class="input-group p-3 bg-gray-50 rounded-lg">
-                        <label>Sample 2 ($X_2, n_2$):</label>
-                        <input type="number" id="p2-successes2" placeholder="Successes (x₂)" class="mb-2">
-                        <input type="number" id="p2-n2" placeholder="Sample Size (n₂)">
-                    </div>
-                </div>
+                        <!-- Stats Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div class="bg-indigo-50 rounded-lg p-4 border border-indigo-100">
+                                <h4 class="font-bold text-indigo-900 mb-3 border-b border-indigo-200 pb-1 text-sm uppercase">Calculated Statistics</h4>
+                                <ul id="res-stats-list" class="space-y-2 text-sm text-indigo-800">
+                                    <!-- Injected JS -->
+                                </ul>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                                <h4 class="font-bold text-gray-800 mb-3 border-b border-gray-200 pb-1 text-sm uppercase">Decision Criteria</h4>
+                                <ul id="res-criteria-list" class="space-y-2 text-sm text-gray-700">
+                                    <!-- Injected JS -->
+                                </ul>
+                            </div>
+                        </div>
 
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="p2-h0-symbol">Null Hypothesis ($H_0$): $p_1$</label>
-                        <select id="p2-h0-symbol" class="h-10"></select>
+                        <!-- Conclusion -->
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-2">Conclusion</h4>
+                            <div id="res-conclusion" class="text-gray-700 leading-relaxed bg-white p-3 border-l-4 border-gray-300"></div>
+                        </div>
                     </div>
-                    <div class="input-group flex-1">
-                        <label for="p2-ha-symbol">Alternative Hypothesis ($H_1$): $p_1$</label>
-                        <select id="p2-ha-symbol" class="h-10" onchange="updateH0Symbols('p2', 'p₁', 'p₂')">
-                            <option value="!=" selected>H₁: $p_1 \ne p_2$ (Two-Tailed)</option>
-                            <option value="<">H₁: $p_1 < p_2$ (Left-Tailed)</option>
-                            <option value=">">H₁: $p_1 > p_2$ (Right-Tailed)</option>
-                        </select>
+                    
+                    <!-- Visualization Panel (Dynamic) -->
+                    <div id="viz-panel" class="bg-white p-6 border-t border-gray-200 hidden">
+                        <div class="distribution-graph p-4 border-4 border-indigo-100 rounded-lg bg-white">
+                            <p class="text-center font-semibold mb-4 text-gray-700">Distribution Visualization ($\alpha = 0.05$)</p>
+                            <div id="viz-container" class="flex justify-center">
+                                <!-- SVG Injected Here -->
+                            </div>
+                        </div>
                     </div>
-                </div>
-                
-                <button onclick="calculateTwoSampleProportion()" class="btn-primary w-full">Calculate Two-Sample Proportion Test</button>
-                <div id="two-sample-proportion-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
-            </div>
-            
-             <!-- === MANN-WHITNEY U TEST === -->
-            <div id="test-mann-whitney" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-4 text-gray-800">Mann-Whitney U Test</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 2 Independent Samples, Quantitative Data, NOT Normal. (Non-parametric)</p>
-                
-                <div class="input-group mb-4">
-                    <label for="mw-sample1-data">Sample 1 Data ($X_1$):</label>
-                    <textarea id="mw-sample1-data" rows="3" placeholder="e.g., 5, 6, 7, 8, 9" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-6">
-                    <label for="mw-sample2-data">Sample 2 Data ($X_2$):</label>
-                    <textarea id="mw-sample2-data" rows="3" placeholder="e.g., 7, 8, 9, 10, 11" class="resize-none"></textarea>
-                </div>
-                
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="mw-h0-symbol">Null Hypothesis ($H_0$)</label>
-                        <select id="mw-h0-symbol" class="h-10 bg-gray-100" readonly disabled></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="mw-ha-symbol">Alternative Hypothesis ($H_1$)</label>
-                        <select id="mw-ha-symbol" class="h-10" onchange="updateNonParamH0('mw', 'Dist_1', 'Dist_2')">
-                            <option value="!=" selected>H₁: Distributions are different</option>
-                            <option value="<">H₁: Distribution 1 < Distribution 2</option>
-                            <option value=">">H₁: Distribution 1 > Distribution 2</option>
-                        </select>
+
+                    <!-- Footer / APA -->
+                    <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                        <div class="text-xs text-gray-500 font-mono flex-1 mr-4 overflow-x-auto whitespace-nowrap" id="res-apa">
+                            <!-- APA String -->
+                        </div>
+                        <button onclick="copyAPA()" class="btn-secondary text-xs flex items-center gap-2 shadow-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            Copy APA Result
+                        </button>
                     </div>
                 </div>
-                
-                <button onclick="calculateMannWhitney()" class="btn-primary w-full">Calculate Mann-Whitney U Test</button>
-                <div id="mann-whitney-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
-            </div>
-            
-            <!-- === WILCOXON PAIRED TEST === -->
-            <div id="test-wilcoxon-paired" class="test-panel section-card bg-blue-100">
-                <h2 class="text-2xl font-bold mb-4 text-gray-800">Wilcoxon Signed-Rank Test (Paired)</h2>
-                <p class="text-sm text-gray-500 mb-4">You selected: 2 Paired Samples, Quantitative Data, Differences NOT Normal. (Non-parametric)</p>
-                
-                <div class="input-group mb-4">
-                    <label for="wp-sample1-data">Sample 1 Data (e.g., Before):</label>
-                    <textarea id="wp-sample1-data" rows="3" placeholder="e.g., 10, 12, 15, 11" class="resize-none"></textarea>
-                </div>
-                <div class="input-group mb-6">
-                    <label for="wp-sample2-data">Sample 2 Data (e.g., After):</label>
-                    <textarea id="wp-sample2-data" rows="3" placeholder="e.g., 12, 13, 15, 14" class="resize-none"></textarea>
-                </div>
-                
-                 <div class="flex space-x-4 mb-6">
-                    <div class="input-group flex-1">
-                        <label for="wp-h0-symbol">Null Hypothesis ($H_0$)</label>
-                        <select id="wp-h0-symbol" class="h-10 bg-gray-100" readonly disabled></select>
-                    </div>
-                    <div class="input-group flex-1">
-                        <label for="wp-ha-symbol">Alternative Hypothesis ($H_1$)</label>
-                        <select id="wp-ha-symbol" class="h-10" onchange="updateNonParamH0('wp', 'Dist_1', 'Dist_2')">
-                            <option value="!=" selected>H₁: Distributions are different</option>
-                            <option value="<">H₁: Distribution 1 < Distribution 2</option>
-                            <option value=">">H₁: Distribution 1 > Distribution 2</option>
-                        </select>
-                    </div>
-                </div>
-                
-                <button onclick="calculateWilcoxonPaired()" class="btn-primary w-full">Calculate Wilcoxon Signed-Rank Test</button>
-                <div id="wilcoxon-paired-results" class="mt-4 p-3 bg-indigo-50 border border-indigo-200 rounded-lg text-sm hidden"></div>
             </div>
 
-        </div> <!-- End Test Calculator Container -->
-
-        <!-- Toast -->
-        <div id="toast">Copied to clipboard in APA format!</div>
-
+        </div>
     </main>
 
     <script>
-        // --- WIZARD NAVIGATION ---
-        const wizardContainer = document.getElementById('wizard-container');
-        const testContainer = document.getElementById('test-container');
-        
-        // Define color classes to exclude when cleaning up colors
-        const colorClasses = [
-            'bg-white', 'bg-indigo-50', 'bg-green-50', 'bg-yellow-50', 'bg-purple-50', // Wizard steps
-            'bg-blue-100' // Test step
-        ];
+        // --- GLOBAL STATE ---
+        let currentMode = ''; 
+        let currentResultAPA = '';
+        let labTargetId = ''; // Stores which input to update (one-sample or two-sample)
+        let twoSampleInputMode = 'separate'; // 'separate' or 'columns'
+        let homogeneityCache = null; // Cache for homogeneity lab data to allow toggling median alignment
 
-        // Helper to remove all known background color classes
-        function removeBackgroundColors(elementId) {
-            const element = document.getElementById(elementId);
-            if (!element) return;
-            colorClasses.forEach(cls => element.classList.remove(cls));
-        }
-        
-        // Helper to update the main container background color
-        function updateContainerColor(containerId, colorClass) {
-            removeBackgroundColors(containerId);
-            if (colorClass) {
-                document.getElementById(containerId).classList.add(colorClass);
+        // --- UI LOGIC ---
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.getElementById('test-form').classList.remove('hidden');
+            document.getElementById('results-area').classList.add('hidden');
+            document.getElementById('error-msg').classList.add('hidden');
+
+            setTimeout(() => {
+                document.getElementById('test-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+
+            if (mode === 'one-sample') {
+                document.getElementById('form-title').innerText = "One Sample Configuration";
+                document.getElementById('one-sample-inputs').classList.remove('hidden');
+                document.getElementById('two-sample-inputs').classList.add('hidden');
+                toggleOneSampleInputs(); // Reset to current radio state
+            } else {
+                document.getElementById('form-title').innerText = "Two Sample Configuration";
+                document.getElementById('one-sample-inputs').classList.add('hidden');
+                document.getElementById('two-sample-inputs').classList.remove('hidden');
             }
         }
 
-        // State to track last selected button's ID for highlighting
-        let lastSelectedButton = null;
+        function resetApp() {
+            document.getElementById('test-form').classList.add('hidden');
+            document.getElementById('results-area').classList.add('hidden');
+            document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(i => i.value = '');
+            
+            // Restore default names
+            document.getElementById('name-group-1').value = "Group 1";
+            document.getElementById('name-group-2').value = "Group 2";
 
-        function showStep(clickedButton, stepId, colorClass) {
-            // 1. Highlight the current choice (optional: remove highlight from previous button)
-            if (lastSelectedButton) {
-                lastSelectedButton.classList.remove('selected-path');
-            }
-            if (clickedButton) {
-                clickedButton.classList.add('selected-path');
-                lastSelectedButton = clickedButton;
-            }
+            // Reset Defaults
+            document.getElementById('normality-1').value = 'pending';
+            document.getElementById('normality-2').value = 'pending';
+            updateNormalityStatus('normality-status-1', 'pending');
+            updateNormalityStatus('normality-status-2', 'pending');
             
-            // 2. Handle Navigation
-            // Hide all steps
-            wizardContainer.querySelectorAll('.wizard-step').forEach(step => {
-                step.classList.add('hidden');
-            });
-            // Show the target step
-            document.getElementById(stepId).classList.remove('hidden');
+            document.getElementById('homogeneity-decision').value = 'equal-var';
+            updateHomogeneityStatus('pending');
+
+            document.getElementById('np-1-options').classList.add('hidden');
+
+            document.getElementById('tail-1').value = 'two-sided';
+            document.getElementById('tail-2').value = 'two-sided';
+            document.querySelector('input[name="os_data_type"][value="numeric"]').checked = true;
+            document.querySelector('input[name="rel_type"][value="independent"]').checked = true;
             
-            // 3. Apply new color to the wizard container
-            updateContainerColor('wizard-container', colorClass);
+            setInputMode('separate'); // Reset to separate lists
+            toggleOneSampleInputs();
+            toggleNonParametricOptions();
+            toggleTwoSampleLabels();
         }
 
-        function showTest(testId) {
-            // Clear button highlight
-            if (lastSelectedButton) {
-                lastSelectedButton.classList.remove('selected-path');
-                lastSelectedButton = null;
+        function toggleOneSampleInputs() {
+            const type = document.querySelector('input[name="os_data_type"]:checked').value;
+            const numPanel = document.getElementById('os-numeric-panel');
+            const propPanel = document.getElementById('os-proportion-panel');
+
+            if (type === 'numeric') {
+                numPanel.classList.remove('hidden');
+                propPanel.classList.add('hidden');
+            } else {
+                numPanel.classList.add('hidden');
+                propPanel.classList.remove('hidden');
             }
-
-            // Hide wizard, show test container
-            wizardContainer.classList.add('hidden');
-            testContainer.classList.remove('hidden');
-
-            // Hide all test panels
-            testContainer.querySelectorAll('.test-panel').forEach(panel => {
-                panel.classList.remove('active');
-            });
-            
-            // Show the target test panel
-            const targetPanel = document.getElementById(testId);
-            if (targetPanel) {
-                targetPanel.classList.add('active');
-            }
-            
-            // Apply test container color (a final, different pastel shade)
-            updateContainerColor('test-container', 'bg-blue-100'); 
-
-            // Initialize hypothesis dropdowns for the shown test using Unicode arguments
-            if (testId === 'test-one-sample-t') updateH0Symbols('t1', 'μ', 'μ₀');
-            if (testId === 'test-one-sample-z') updateH0Symbols('z1', 'μ', 'μ₀');
-            if (testId === 'test-one-sample-proportion') updateH0Symbols('p1', 'p', 'p₀');
-            if (testId === 'test-two-sample-t') updateH0Symbols('t2', 'μ₁', 'μ₂');
-            if (testId === 'test-two-sample-z') updateH0Symbols('z2', 'μ₁', 'μ₂');
-            if (testId === 'test-paired-t') updateH0Symbols('tp', 'μ_diff', '0');
-            if (testId === 'test-two-sample-proportion') updateH0Symbols('p2', 'p₁', 'p₂');
-            if (testId === 'test-sign-test') updateNonParamH0('sign', 'Median', 'Median₀');
-            if (testId === 'test-mann-whitney') updateNonParamH0('mw', 'Dist_1', 'Dist_2');
-            if (testId === 'test-wilcoxon-paired') updateNonParamH0('wp', 'Dist_1', 'Dist_2');
-            
-            // Scroll to top
-             window.scrollTo(0, 0);
         }
 
-        function resetWizard() {
-            // Clear button highlight
-            if (lastSelectedButton) {
-                lastSelectedButton.classList.remove('selected-path');
-                lastSelectedButton = null;
+        function toggleNonParametricOptions() {
+            const status = document.getElementById('normality-1').value;
+            const npOptions = document.getElementById('np-1-options');
+            if (status === 'non-normal') {
+                npOptions.classList.remove('hidden');
+            } else {
+                npOptions.classList.add('hidden');
             }
-            
-            // Show wizard, hide test container
-            testContainer.classList.add('hidden');
-            wizardContainer.classList.remove('hidden');
-            
-            // Go back to step 1 and reset color
-            updateContainerColor('wizard-container', 'bg-white');
-            showStep(null, 'step-1', 'bg-white');
         }
 
-        // --- UTILITY FUNCTIONS ---
-        const parseData = (input) => {
-            return input.split(/[\s,]+/)
-                        .filter(v => v.trim() !== '')
-                        .map(Number)
-                        .filter(v => !isNaN(v));
-        };
+        function toggleTwoSampleLabels() {
+            const isPaired = document.querySelector('input[name="rel_type"]:checked').value === 'paired';
+            const homoSection = document.getElementById('homogeneity-section');
+            const inputModeSwitch = document.getElementById('input-mode-switch');
 
-        const sum = (arr) => arr.reduce((a, b) => a + b, 0);
-        const mean = (arr) => sum(arr) / arr.length;
-        const median = (arr) => jStat.median(arr);
+            if (isPaired) {
+                // Force separate mode for Paired
+                setInputMode('separate'); 
+                inputModeSwitch.classList.add('hidden'); // Hide switch, paired data implies separate lists usually
 
-        const variance = (arr, sample = true) => {
-            if (arr.length <= (sample ? 1 : 0)) return 0;
-            const avg = mean(arr);
-            const sqDiffs = arr.map(x => (x - avg) ** 2);
-            return sum(sqDiffs) / (arr.length - (sample ? 1 : 0));
-        };
-
-        const stdev = (arr, sample = true) => Math.sqrt(variance(arr, sample));
-
-        const displayError = (id, message) => {
-            const resultsDiv = document.getElementById(id);
-            if (!resultsDiv) { console.error("Invalid resultsDiv ID:", id); return; }
-            resultsDiv.innerHTML = `<p class="font-bold text-red-600">Error:</p><p class="text-red-500">${message}</p>`;
-            resultsDiv.classList.remove('hidden');
-            resultsDiv.classList.add('bg-red-100', 'border-red-300');
-            resultsDiv.classList.remove('bg-indigo-50', 'border-indigo-200');
-        };
-
-        const displayResult = (id, content) => {
-            const resultsDiv = document.getElementById(id);
-            if (!resultsDiv) { console.error("Invalid resultsDiv ID:", id); return; }
-            resultsDiv.innerHTML = content;
-            resultsDiv.classList.remove('hidden', 'bg-red-100', 'border-red-300');
-            resultsDiv.classList.add('bg-indigo-50', 'border-indigo-200');
-            
-            if (window.MathJax && MathJax.typesetPromise) {
-                MathJax.typesetPromise([resultsDiv]).catch((err) => console.log('MathJax Typeset Error:', err));
+                document.getElementById('name-group-1').value = "Condition A (Pre)";
+                document.getElementById('name-group-2').value = "Condition B (Post)";
+                homoSection.classList.add('hidden');
+            } else {
+                inputModeSwitch.classList.remove('hidden');
+                document.getElementById('name-group-1').value = "Group 1";
+                document.getElementById('name-group-2').value = "Group 2";
+                homoSection.classList.remove('hidden');
             }
-        };
-        
-        // --- APA FORMATTING HELPERS ---
-        function formatAPA_PValue(p) {
-            if (p < 0.001) return 'p < .001';
-            // Remove leading zero and limit to 3 decimals
-            return 'p = ' + p.toFixed(3).replace(/^0/, '');
-        }
-
-        function copyAPA(text) {
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            document.execCommand('copy');
-            document.body.removeChild(el);
-            
-            // Show toast
-            const toast = document.getElementById('toast');
-            toast.className = 'show';
-            setTimeout(function(){ toast.className = toast.className.replace('show', ''); }, 3000);
-        }
-
-        // Helper to calculate Cohen's d for Independent Samples (using pooled SD)
-        function calcCohensD_Independent(m1, m2, s1, s2, n1, n2) {
-             const sPooled = Math.sqrt( ((n1 - 1)*s1**2 + (n2 - 1)*s2**2) / (n1 + n2 - 2) );
-             if (sPooled === 0) return 0;
-             return Math.abs((m1 - m2) / sPooled);
         }
         
-        // Helper to generate specific APA text based on user templates
-        function generateAPAReport(type, stats) {
-            const isSig = stats.p < 0.05;
-            const pText = formatAPA_PValue(stats.p);
-            
-            const notStr = isSig ? "" : "not ";
-            const doesDoesNot = isSig ? "does" : "does not";
-            const noSigEvidence = isSig ? "significant" : "no";
-            const doDoNot = isSig ? "do" : "do not";
-            
-            // Helpers for formatting numbers
-            const f = (n) => n ? n.toFixed(2) : "0.00";
-            const f3 = (n) => n ? n.toFixed(3) : "0.000"; 
+        function setInputMode(mode) {
+            twoSampleInputMode = mode;
+            const btnSep = document.getElementById('mode-separate');
+            const btnCol = document.getElementById('mode-columns');
+            const divSep = document.getElementById('input-mode-separate');
+            const divCol = document.getElementById('input-mode-columns');
 
-            let text = "";
-
-            switch(type) {
-                case 'one-sample-z':
-                    // 1. One-sample z-test
-                    text = `A one-sample z-test was conducted to determine whether [sample mean] differed from [population mean]. The mean of the sample (M = ${f(stats.M)}, SD = ${f(stats.SD)}, N = ${stats.N}) was ${notStr}significantly different from the population mean, z = ${f(stats.z)}, ${pText}.\nInterpretation: The sample ${doesDoesNot} differ significantly from the population on [variable].`;
-                    break;
-                case 'one-sample-t':
-                     // 2. One-sample t-test
-                    text = `A one-sample t-test was conducted to compare [sample mean] to [population mean]. The sample mean (M = ${f(stats.M)}, SD = ${f(stats.SD)}, N = ${stats.N}) was ${notStr}significantly different from the population mean, t(${f(stats.df)}) = ${f(stats.t)}, ${pText}, d = ${f(stats.d)}.\nInterpretation: There is ${noSigEvidence} evidence that [sample] differs from [population] on [variable].`;
-                    break;
-                case 'sign-test':
-                    // 3. One-sample sign test
-                    text = `A one-sample sign test was conducted to test whether the median of [variable] differed from [hypothesized median]. The median of the sample was ${f(stats.Med)}, with ${stats.pos} positive differences and ${stats.neg} negative differences. The result was ${notStr}significant, ${pText}.\nInterpretation: The sample median ${doesDoesNot} differ significantly from [hypothesized median].`;
-                    break;
-                case 'one-sample-prop':
-                    // 4. One-sample proportion z-test
-                    text = `A one-sample proportion z-test was conducted to test whether the proportion of [event] in the sample (p̂ = ${f(stats.phat)}, N = ${stats.N}) differed from the hypothesized population proportion (p₀ = ${f(stats.p0)}). The difference was ${notStr}statistically significant, z = ${f(stats.z)}, ${pText}.\nInterpretation: The proportion of [event] in the sample ${doesDoesNot} differ from the hypothesized proportion.`;
-                    break;
-                case 'two-sample-z':
-                    // 5. Independent two-sample z-test
-                    text = `An independent two-sample z-test was conducted to compare [variable] between [Group 1] (M = ${f(stats.M1)}, SD = ${f(stats.SD1)}, N = ${stats.N1}) and [Group 2] (M = ${f(stats.M2)}, SD = ${f(stats.SD2)}, N = ${stats.N2}). The difference between groups was ${notStr}significant, z = ${f(stats.z)}, ${pText}.\nInterpretation: There is ${noSigEvidence} difference between [Group 1] and [Group 2] on [variable].`;
-                    break;
-                case 'two-sample-t':
-                    // 6. Independent two-sample t-test
-                    text = `An independent-samples t-test was conducted to compare [variable] between [Group 1] (M = ${f(stats.M1)}, SD = ${f(stats.SD1)}, N = ${stats.N1}) and [Group 2] (M = ${f(stats.M2)}, SD = ${f(stats.SD2)}, N = ${stats.N2}). Results indicated that the difference was ${notStr}statistically significant, t(${f(stats.df)}) = ${f(stats.t)}, ${pText}, d = ${f(stats.d)}.\nInterpretation: [Group 1] and [Group 2] ${doDoNot} differ significantly on [variable].`;
-                    break;
-                case 'two-sample-prop':
-                    // 7. Two-sample proportion z-test
-                    text = `A two-proportion z-test was conducted to compare the proportions of [event] between [Group 1] (p̂ = ${f(stats.p1)}, N = ${stats.N1}) and [Group 2] (p̂ = ${f(stats.p2)}, N = ${stats.N2}). The difference was ${notStr}statistically significant, z = ${f(stats.z)}, ${pText}.\nInterpretation: The proportion of [event] ${doesDoesNot} differ significantly between [Group 1] and [Group 2].`;
-                    break;
-                case 'paired-t':
-                    // 8. Paired-sample t-test
-                    text = `A paired-sample t-test was conducted to compare [variable] before and after [treatment/condition]. The mean difference was ${f(stats.Mdiff)} (SD = ${f(stats.SDdiff)}, N = ${stats.N}). The difference was ${notStr}statistically significant, t(${f(stats.df)}) = ${f(stats.t)}, ${pText}, d = ${f(stats.d)}.\nInterpretation: There is ${noSigEvidence} evidence that [treatment/condition] had an effect on [variable].`;
-                    break;
-                default:
-                    // Fallback for tests without specific user templates (MW, Wilcoxon)
-                    text = `Test Results: Statistic = ${f(stats.stat)}, ${pText}. The result is ${isSig ? "significant" : "not significant"}.`;
+            if (mode === 'separate') {
+                divSep.classList.remove('hidden');
+                divCol.classList.add('hidden');
+                btnSep.className = "px-3 py-1.5 rounded-md text-xs font-bold transition bg-white text-indigo-600 shadow-sm";
+                btnCol.className = "px-3 py-1.5 rounded-md text-xs font-bold transition text-gray-500 hover:text-gray-900";
+            } else {
+                divSep.classList.add('hidden');
+                divCol.classList.remove('hidden');
+                btnCol.className = "px-3 py-1.5 rounded-md text-xs font-bold transition bg-white text-indigo-600 shadow-sm";
+                btnSep.className = "px-3 py-1.5 rounded-md text-xs font-bold transition text-gray-500 hover:text-gray-900";
             }
-            return text;
-        }
-        
-        // --- HYPOTHESIS UPDATE LOGIC ---
-        function updateH0Symbols(prefix, param, val) {
-            const haSymbol = document.getElementById(`${prefix}-ha-symbol`).value;
-            const h0Select = document.getElementById(`${prefix}-h0-symbol`);
-            
-            h0Select.innerHTML = ''; 
-            let h0Symbol, h0Text;
-
-            // Use Unicode symbols for the dropdown text so it is readable
-            if (haSymbol === '!=') {
-                h0Symbol = '=';
-                h0Text = `H₀: ${param} = ${val}`;
-            } else if (haSymbol === '<') {
-                h0Symbol = '>=';
-                h0Text = `H₀: ${param} ≥ ${val}`; 
-            } else if (haSymbol === '>') {
-                h0Symbol = '<=';
-                h0Text = `H₀: ${param} ≤ ${val}`;
-            }
-            
-            const option = document.createElement('option');
-            option.value = h0Symbol;
-            option.innerHTML = h0Text;
-            option.selected = true;
-            h0Select.appendChild(option);
-        }
-        
-        // New function for non-parametric H0
-        function updateNonParamH0(prefix, param1, param2) {
-            const haSymbol = document.getElementById(`${prefix}-ha-symbol`).value;
-            const h0Select = document.getElementById(`${prefix}-h0-symbol`);
-            
-            h0Select.innerHTML = '';
-            let h0TextDisplay;
-            let h0TextValue; // This stores the MathJax version for the final result rendering
-
-            // Determine the value (MathJax notation) and the display text (Unicode)
-            // Double-escape backslashes for JS string literals that will become HTML
-            if (haSymbol === '!=') {
-                h0TextValue = `H₀: ${param1} = ${param2}`;
-                h0TextDisplay = h0TextValue;
-            } else if (haSymbol === '<') {
-                h0TextValue = `H₀: ${param1} \\ge ${param2}`; // MathJax \\ge
-                h0TextDisplay = `H₀: ${param1} ≥ ${param2}`; // Unicode display
-            } else if (haSymbol === '>') {
-                h0TextValue = `H₀: ${param1} \\le ${param2}`; // MathJax \\le
-                h0TextDisplay = `H₀: ${param1} ≤ ${param2}`; // Unicode display
-            }
-            
-            const option = document.createElement('option');
-            option.value = h0TextValue; // Store MathJax for results rendering
-            option.innerHTML = h0TextDisplay; // Display Unicode for select visibility
-            option.selected = true;
-            h0Select.appendChild(option);
         }
 
-        // --- STATISTICAL / SVG FUNCTIONS ---
-        
-        // (Remaining functions identical to previous version, kept for completeness)
-        // ... (getTCritical, getZCritical, drawTDistribution, etc.) ...
-        
-        // Get Critical T-Value (jStat)
-        function getTCritical(df, tailType) {
-            const alpha = 0.05;
-            if (df <= 0) return NaN;
-            if (tailType === '!=') return jStat.studentt.inv(1 - (alpha / 2), df);
-            return jStat.studentt.inv(1 - alpha, df);
-        }
-        
-        // Get Critical Z-Value (jStat)
-        function getZCritical(tailType) {
-            const alpha = 0.05;
-            if (tailType === '!=') return jStat.normal.inv(1 - (alpha / 2), 0, 1);
-            return jStat.normal.inv(1 - alpha, 0, 1);
+        function syncColumnSelects(changedId) {
+           const valSel = document.getElementById('col-val-idx');
+           const grpSel = document.getElementById('col-group-idx');
+           if (changedId === 'col-val-idx') {
+               if (grpSel.value === valSel.value) {
+                   grpSel.value = valSel.value === "0" ? "1" : "0";
+               }
+           } else {
+               if (valSel.value === grpSel.value) {
+                   valSel.value = grpSel.value === "0" ? "1" : "0";
+               }
+           }
         }
 
-        // Draw T-Distribution (Accurate PDF)
-        function drawTDistribution(tStat, tCrit, tailType, df) {
-            const W = 300, H = 150, SCALE = 30, CENTER = W / 2, BASELINE = H * 0.9, FUDGE = 0.03;
-            const maxHeight = jStat.studentt.pdf(0, df);
-
-            const yCurve = (t) => {
-                const y_pdf = jStat.studentt.pdf(t, df);
-                let y_pixel = BASELINE - (y_pdf / maxHeight) * (BASELINE * 0.75);
-                return Math.max(y_pixel, H * 0.1);
-            };
-            
-            // Note: Double backslash for mu_0 in JS string for HTML output
-            return drawDistribution(tStat, tCrit, tailType, "t", yCurve, "($\\mu_0$)");
+        function parseData(str) {
+            if (!str) return [];
+            return str.split(/[\s,]+/)
+                      .map(s => s.trim())
+                      .filter(s => s !== '' && !isNaN(Number(s)))
+                      .map(Number);
         }
         
-        // Draw Normal (Z) Distribution (Accurate PDF)
-        function drawNormalDistribution(zStat, zCrit, tailType) {
-            const W = 300, H = 150, SCALE = 30, CENTER = W / 2, BASELINE = H * 0.9, FUDGE = 0.03;
-            const maxHeight = jStat.normal.pdf(0, 0, 1); // Z-dist: mean=0, std=1
+        function getTwoSampleData() {
+            // Helper to get data based on current mode
+            if (twoSampleInputMode === 'separate') {
+                const d1 = parseData(document.getElementById('sample-data-2a').value);
+                const d2 = parseData(document.getElementById('sample-data-2b').value);
+                const n1 = document.getElementById('name-group-1').value || "Group 1";
+                const n2 = document.getElementById('name-group-2').value || "Group 2";
+                return { d1, d2, n1, n2 };
+            } else {
+                const rawText = document.getElementById('raw-column-data').value;
+                const valIdx = parseInt(document.getElementById('col-val-idx').value);
+                const grpIdx = parseInt(document.getElementById('col-group-idx').value);
+                
+                if (!rawText.trim()) return { d1:[], d2:[], n1:"", n2:"" };
 
-            const yCurve = (z) => {
-                const y_pdf = jStat.normal.pdf(z, 0, 1);
-                let y_pixel = BASELINE - (y_pdf / maxHeight) * (BASELINE * 0.75);
-                return Math.max(y_pixel, H * 0.1);
-            };
-            
-            return drawDistribution(zStat, zCrit, tailType, "z", yCurve, "");
-        }
-        
-        // Generic Distribution Drawer (Used by T and Z)
-        function drawDistribution(stat, crit, tailType, statSymbol, yCurveFn, centerLabel = "") {
-            const W = 300, H = 150, SCALE = 30, CENTER = W / 2, BASELINE = H * 0.9, FUDGE = 0.03;
-            const tToX = (t) => CENTER + t * SCALE;
-            
-            let svgContent = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" class="mx-auto" style="overflow: visible;">
-                <line x1="0" y1="${BASELINE}" x2="${W}" y2="${BASELINE}" stroke="#6b7280" stroke-width="1.5"/>
-                <text x="${CENTER}" y="${H - 5}" font-size="12" fill="#6b7280" text-anchor="middle">0 ${centerLabel}</text>`;
+                const lines = rawText.trim().split('\n');
+                const groupsObj = {};
+                
+                lines.forEach(line => {
+                    const parts = line.trim().split(/[\t, ]+/); 
+                    if (parts.length < 2) return; 
+                    
+                    const grp = parts[grpIdx];
+                    const val = parseFloat(parts[valIdx]);
+                    
+                    if (grp && !isNaN(val)) {
+                        if (!groupsObj[grp]) groupsObj[grp] = [];
+                        groupsObj[grp].push(val);
+                    }
+                });
 
-            const critAbs = Math.abs(crit);
-            
-            const drawAreaPath = (x1, x2, color) => {
-                let points = `M${x1},${BASELINE}`;
-                const t1 = (x1 - CENTER) / SCALE, t2 = (x2 - CENTER) / SCALE;
-                for (let t = t1; t <= t2; t += FUDGE) {
-                    points += ` L${tToX(t)},${yCurveFn(t)}`;
-                }
-                points += ` L${x2},${BASELINE} Z`;
-                return `<path d="${points}" fill="${color}" opacity="0.4"/>`;
-            };
-
-            // 1. Draw Rejection Zone(s)
-            if (tailType === '!=') {
-                const xCritLeft = tToX(-critAbs), xCritRight = tToX(critAbs);
-                svgContent += drawAreaPath(0, xCritLeft, 'var(--danger)');
-                svgContent += drawAreaPath(xCritRight, W, 'var(--danger)');
-                svgContent += `<text x="${xCritLeft}" y="${BASELINE + 15}" font-size="10" fill="var(--danger)" text-anchor="middle">-${critAbs.toFixed(3)}</text>
-                                <text x="${xCritRight}" y="${BASELINE + 15}" font-size="10" fill="var(--danger)" text-anchor="middle">${critAbs.toFixed(3)}</text>`;
-            } else if (tailType === '<') {
-                const xCrit = tToX(-critAbs);
-                svgContent += drawAreaPath(0, xCrit, 'var(--danger)');
-                svgContent += `<text x="${xCrit}" y="${BASELINE + 15}" font-size="10" fill="var(--danger)" text-anchor="middle">-${critAbs.toFixed(3)}</text>`;
-            } else if (tailType === '>') {
-                const xCrit = tToX(critAbs);
-                svgContent += drawAreaPath(xCrit, W, 'var(--danger)');
-                svgContent += `<text x="${xCrit}" y="${BASELINE + 15}" font-size="10" fill="var(--danger)" text-anchor="middle">${critAbs.toFixed(3)}</text>`;
-            }
-
-            // 2. Draw the Distribution Curve
-            let curvePath = '';
-            for (let x = 0; x <= W; x += 2) {
-                const t = (x - CENTER) / SCALE;
-                curvePath += (x === 0 ? 'M' : 'L') + `${x},${yCurveFn(t)}`;
-            }
-            svgContent += `<path d="${curvePath}" fill="none" stroke="var(--primary-light)" stroke-width="2"/>`;
-
-            // 3. Draw the Test Statistic marker
-            const xStat = tToX(stat);
-            svgContent += `<line x1="${xStat}" y1="${BASELINE}" x2="${xStat}" y2="${yCurveFn(stat)}" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
-                            <text x="${xStat}" y="${yCurveFn(stat) - 5}" font-size="12" fill="var(--primary)" text-anchor="middle" font-weight="bold">${statSymbol}=${stat.toFixed(3)}</text>`;
-            
-            svgContent += `</svg>`;
-            return svgContent;
-        }
-        
-        // Function to calculate Mann-Whitney U statistic and ranks
-        function calculateUStatistic(data1, data2) {
-            const n1 = data1.length;
-            const n2 = data2.length;
-            const combined = [];
-            
-            // Combine data and track original sample index
-            data1.forEach(value => combined.push({ value, sample: 1 }));
-            data2.forEach(value => combined.push({ value, sample: 2 }));
-
-            // Sort combined data
-            combined.sort((a, b) => a.value - b.value);
-
-            // Assign ranks, handling ties ( average rank)
-            let ranks1 = 0;
-            let ranks2 = 0;
-            
-            let i = 0;
-            while (i < combined.length) {
-                let j = i;
-                // Find end of ties
-                while (j < combined.length && combined[j].value === combined[i].value) {
-                    j++;
+                const keys = Object.keys(groupsObj);
+                if (keys.length !== 2) {
+                    throw new Error(`Column mode requires exactly 2 unique groups. Found ${keys.length} (${keys.join(', ')}).`);
                 }
                 
-                // Calculate average rank for the tie group (ranks are 1-indexed)
-                const avgRank = (i + 1 + j) / 2;
+                return {
+                    n1: keys[0],
+                    d1: groupsObj[keys[0]],
+                    n2: keys[1],
+                    d2: groupsObj[keys[1]]
+                };
+            }
+        }
 
-                // Assign rank to members of the tie group
-                for (let k = i; k < j; k++) {
-                    if (combined[k].sample === 1) {
-                        ranks1 += avgRank;
+        function showError(msg) {
+            const el = document.getElementById('error-msg');
+            el.innerText = "Error: " + msg;
+            el.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // --- NORMALITY LAB LOGIC ---
+
+        function updateNormalityStatus(elementId, status) {
+            const el = document.getElementById(elementId);
+            if (status === 'normal') {
+                el.innerText = "Normal";
+                el.className = "text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-700 border border-green-200";
+            } else if (status === 'non-normal') {
+                el.innerText = "Non-Normal";
+                el.className = "text-xs font-bold px-2 py-1 rounded bg-indigo-100 text-indigo-700 border border-indigo-200";
+            } else {
+                el.innerText = "Decision Pending";
+                el.className = "text-xs font-bold px-2 py-1 rounded bg-gray-200 text-gray-600";
+            }
+        }
+
+        function launchNormalityLab(context) {
+            let datasets = [];
+            
+            try {
+                if (context === 'one-sample') {
+                    const data = parseData(document.getElementById('sample-data-1').value);
+                    if (data.length < 2) throw new Error("Enter valid sample data first.");
+                    datasets.push({ label: 'Sample Data', data: data });
+                } else {
+                    const { d1, d2, n1, n2 } = getTwoSampleData();
+                    if (d1.length < 2 || d2.length < 2) throw new Error("Enter valid data for both groups first.");
+                    
+                    const isPaired = document.querySelector('input[name="rel_type"]:checked').value === 'paired';
+                    
+                    if (isPaired) {
+                        if (d1.length !== d2.length) throw new Error("For paired data, sample sizes must be equal.");
+                        // For Paired, we check the normality of DIFFERENCES
+                        const diffs = d1.map((v, i) => v - d2[i]);
+                        datasets.push({ label: 'Differences (' + n1 + ' - ' + n2 + ')', data: diffs });
                     } else {
-                        ranks2 += avgRank;
+                        // For Independent, we check both
+                        datasets.push({ label: n1, data: d1 });
+                        datasets.push({ label: n2, data: d2 });
                     }
                 }
-                i = j;
+            } catch (e) {
+                alert(e.message);
+                return;
             }
 
-            // Calculate U statistics
-            const R1 = ranks1;
-            const R2 = ranks2;
+            labTargetId = context;
+            const container = document.getElementById('lab-content');
+            container.innerHTML = ''; 
             
-            const U1 = R1 - (n1 * (n1 + 1)) / 2;
-            const U2 = R2 - (n2 * (n2 + 1)) / 2;
-
-            // U is the minimum of U1 and U2
-            const U = Math.min(U1, U2);
-            
-            return { U, R1, R2, n1, n2 };
-        }
-
-        // --- TEST CALCULATOR FUNCTIONS ---
-
-        // 1. One-Sample t-Test
-        function calculateOneSampleT() {
-            const id = 'one-sample-t-results';
-            const data = parseData(document.getElementById('t1-data').value);
-            const mu0 = Number(document.getElementById('t1-hypothesized-mean').value);
-            const haSymbol = document.getElementById('t1-ha-symbol').value;
-            const h0Symbol = document.getElementById('t1-h0-symbol').value;
-
-            if (data.length < 2) return displayError(id, "Please enter at least two data points.");
-            if (isNaN(mu0)) return displayError(id, "Please enter a valid Hypothesized Mean.");
-
-            const n = data.length, xBar = mean(data), s = stdev(data), df = n - 1;
-            if (s === 0) return displayError(id, "Standard deviation is zero. Cannot perform t-test.");
-
-            const tStat = (xBar - mu0) / (s / Math.sqrt(n));
-            const tCrit = getTCritical(df, haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(tStat, tCrit, haSymbol, 't');
-            const graphSVG = drawTDistribution(tStat, tCrit, haSymbol, df);
-            
-            // P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.studentt.cdf(Math.abs(tStat), df));
-            } else if (haSymbol === '<') {
-                pValue = jStat.studentt.cdf(tStat, df);
+            if (datasets.length === 1) {
+                container.className = "max-w-xl mx-auto";
             } else {
-                pValue = 1 - jStat.studentt.cdf(tStat, df);
+                container.className = "grid grid-cols-1 md:grid-cols-2 gap-6";
             }
 
-            // Calc d
-            const d = Math.abs((xBar - mu0) / s);
-            
-            const apaString = generateAPAReport('one-sample-t', { M: xBar, SD: s, N: n, df: df, t: tStat, p: pValue, d: d });
-
-            const results = formatResults({
-                title: "One-Sample t-test Results",
-                h0: `$\\mu ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} ${mu0}$`, // Double escape
-                h1: `$\\mu ${haSymbol === '!=' ? '\\neq' : haSymbol} ${mu0}$`, // Double escape
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Sample Mean ($\\bar{x}$)", value: xBar.toFixed(4) }, // Double escape
-                    { label: "Sample StDev ($s$)", value: s.toFixed(4) },
-                    { label: "Sample Size ($n$)", value: n }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$t = ${tStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Degrees of Freedom ($df$)", value: df },
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
+            datasets.forEach(ds => {
+                container.innerHTML += renderLabCard(ds.label, ds.data);
             });
-            displayResult(id, results);
+
+            document.getElementById('normality-lab-modal').classList.remove('hidden');
         }
 
-        // 2. One-Sample Z-Test
-        function calculateOneSampleZ() {
-            const id = 'one-sample-z-results';
-            const data = parseData(document.getElementById('z1-data').value);
-            const mu0 = Number(document.getElementById('z1-hypothesized-mean').value);
-            const sigma = Number(document.getElementById('z1-pop-sd').value);
-            const haSymbol = document.getElementById('z1-ha-symbol').value;
-            const h0Symbol = document.getElementById('z1-h0-symbol').value;
-            
-            if (data.length < 1) return displayError(id, "Please enter at least one data point.");
-            if (isNaN(mu0)) return displayError(id, "Please enter a valid Hypothesized Mean.");
-            if (isNaN(sigma) || sigma <= 0) return displayError(id, "Please enter a valid Population SD ($\sigma > 0$).");
-
-            const n = data.length, xBar = mean(data);
-            const zStat = (xBar - mu0) / (sigma / Math.sqrt(n));
-            const zCrit = getZCritical(haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(zStat, zCrit, haSymbol, 'z');
-            const graphSVG = drawNormalDistribution(zStat, zCrit, haSymbol);
-
-            // Calculate P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.normal.cdf(Math.abs(zStat), 0, 1));
-            } else if (haSymbol === '<') {
-                pValue = jStat.normal.cdf(zStat, 0, 1);
+        function finalizeNormality(isNormal) {
+            const val = isNormal ? 'normal' : 'non-normal';
+            if (labTargetId === 'one-sample') {
+                document.getElementById('normality-1').value = val;
+                updateNormalityStatus('normality-status-1', val);
+                toggleNonParametricOptions();
             } else {
-                pValue = 1 - jStat.normal.cdf(zStat, 0, 1);
+                document.getElementById('normality-2').value = val;
+                updateNormalityStatus('normality-status-2', val);
             }
-            
-            // Need sample SD for report even though Z-test uses pop SD
-            const sampleSD = stdev(data);
-            const apaString = generateAPAReport('one-sample-z', { M: xBar, SD: sampleSD, N: n, z: zStat, p: pValue });
-
-            const results = formatResults({
-                title: "One-Sample Z-test Results",
-                h0: `$\\mu ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} ${mu0}$`,
-                h1: `$\\mu ${haSymbol === '!=' ? '\\neq' : haSymbol} ${mu0}$`,
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Sample Mean ($\\bar{x}$)", value: xBar.toFixed(4) },
-                    { label: "Population SD ($\\sigma$)", value: sigma },
-                    { label: "Sample Size ($n$)", value: n }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$z = ${zStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-        
-        // 3. One-Sample Proportion Test
-        function calculateOneSampleProportion() {
-            const id = 'one-sample-proportion-results';
-            const x = Number(document.getElementById('p1-successes').value);
-            const n = Number(document.getElementById('p1-n').value);
-            const p0 = Number(document.getElementById('p1-hypothesized-p').value);
-            const haSymbol = document.getElementById('p1-ha-symbol').value;
-            const h0Symbol = document.getElementById('p1-h0-symbol').value;
-
-            if (isNaN(x) || x < 0) return displayError(id, "Invalid successes ($x$).");
-            if (isNaN(n) || n <= 0) return displayError(id, "Invalid sample size ($n$).");
-            if (x > n) return displayError(id, "Successes ($x$) cannot be greater than sample size ($n$).");
-            if (isNaN(p0) || p0 <= 0 || p0 >= 1) return displayError(id, "Hypothesized proportion ($p_0$) must be between 0 and 1.");
-            
-            // Check assumptions
-            if (n * p0 < 10 || n * (1 - p0) < 10) {
-                displayError(id, `Warning: Assumptions for Z-test not met ($np_0 < 10$ or $n(1-p_0) < 10$). Results may be inaccurate.
-                <br>$np_0 = ${n*p0}$ | $n(1-p_0) = ${n*(1-p0)}$`);
-            }
-
-            const p_hat = x / n;
-            const zStat = (p_hat - p0) / Math.sqrt(p0 * (1 - p0) / n);
-            const zCrit = getZCritical(haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(zStat, zCrit, haSymbol, 'z');
-            const graphSVG = drawNormalDistribution(zStat, zCrit, haSymbol);
-
-            // P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.normal.cdf(Math.abs(zStat), 0, 1));
-            } else if (haSymbol === '<') {
-                pValue = jStat.normal.cdf(zStat, 0, 1);
-            } else {
-                pValue = 1 - jStat.normal.cdf(zStat, 0, 1);
-            }
-            
-            const apaString = generateAPAReport('one-sample-prop', { phat: p_hat, N: n, p0: p0, z: zStat, p: pValue });
-
-             const results = formatResults({
-                title: "One-Sample Proportion Z-Test Results",
-                h0: `$p ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} ${p0}$`,
-                h1: `$p ${haSymbol === '!=' ? '\\neq' : haSymbol} ${p0}$`,
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Sample Proportion ($\\hat{p}$)", value: `${p_hat.toFixed(4)} (${x}/${n})`},
-                    { label: "Sample Size ($n$)", value: n }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$z = ${zStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-        
-        // 4. Sign Test
-        function calculateSignTest() {
-            const id = 'sign-test-results';
-            const data = parseData(document.getElementById('sign-data').value);
-            const median0 = Number(document.getElementById('sign-hypothesized-median').value);
-            const haSymbol = document.getElementById('sign-ha-symbol').value;
-            const h0Symbol = document.getElementById('sign-h0-symbol').value;
-
-            if (data.length < 1) return displayError(id, "Please enter at least one data point.");
-            if (isNaN(median0)) return displayError(id, "Please enter a valid Hypothesized Median.");
-
-            const diffs = data.map(x => x - median0);
-            const posDiffs = diffs.filter(d => d > 0).length;
-            const negDiffs = diffs.filter(d => d < 0).length;
-            const sampleMed = median(data);
-            
-            let alt = 'two-sided';
-            if (haSymbol === '<') alt = 'less';
-            if (haSymbol === '>') alt = 'greater';
-            
-            const pValue = jStat.signtest(data, median0, alt);
-            let decision = '';
-            if (pValue < 0.05) {
-                decision = `<span class="text-red-600 font-bold">Reject $H_0$</span> ($p < 0.05$)`;
-            } else {
-                decision = `<span class="text-green-600 font-bold">Fail to Reject $H_0$</span> ($p \ge 0.05$)`;
-            }
-            
-            const apaString = generateAPAReport('sign-test', { Med: sampleMed, pos: posDiffs, neg: negDiffs, p: pValue });
-
-             const results = formatResults({
-                title: "Sign Test Results",
-                h0: `${h0Symbol.replace('H₀: ', '')}`,
-                h1: `Median ${haSymbol} ${median0}$`,
-                tailType: alt === 'two-sided' ? 'Two-Tailed' : alt === 'less' ? 'Left-Tailed' : 'Right-Tailed',
-                stats: [
-                    { label: "Sample Median", value: sampleMed.toFixed(4) },
-                    { label: "Values above Median₀", value: posDiffs },
-                    { label: "Values below Median₀", value: negDiffs },
-                    { label: "Values equal to Median₀", value: diffs.filter(d => d === 0).length },
-                ],
-                testStatLabel: "p-value",
-                testStat: `$p = ${pValue.toFixed(6)}$`,
-                decisionCriteria: [
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" }
-                ],
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
+            closeModal('normality-lab-modal');
         }
 
-        // 5. Two-Sample t-Test
-        function calculateTwoSampleT() {
-            const id = 'two-sample-t-results';
-            const data1 = parseData(document.getElementById('t2-sample1-data').value);
-            const data2 = parseData(document.getElementById('t2-sample2-data').value);
-            const haSymbol = document.getElementById('t2-ha-symbol').value;
-            const h0Symbol = document.getElementById('t2-h0-symbol').value;
+        function renderLabCard(title, data) {
+            const n = data.length;
+            const mean = jStat.mean(data);
+            const median = jStat.median(data);
+            const sd = jStat.stdev(data, true);
+            const skew = jStat.skewness(data);
+            const kurt = jStat.kurtosis(data);
+            const diff = Math.abs(mean - median);
             
-            if (data1.length < 2 || data2.length < 2) return displayError(id, "Please enter at least two data points for *both* samples.");
+            const getStatus = (val) => {
+                const abs = Math.abs(val);
+                if (abs <= 1) return { text: "Very close to normal", color: "text-green-600" };
+                if (abs <= 2) return { text: "Acceptable approx", color: "text-yellow-600" };
+                return { text: "Strong deviation", color: "text-red-600" };
+            };
 
-            const n1 = data1.length, xBar1 = mean(data1), s1Sq = variance(data1);
-            const n2 = data2.length, xBar2 = mean(data2), s2Sq = variance(data2);
-            
-            // Welch's T-Test (unequal variance)
-            const tNumerator = xBar1 - xBar2;
-            const tDenominator = Math.sqrt((s1Sq / n1) + (s2Sq / n2));
-            if (tDenominator === 0) return displayError(id, "Variances are zero. Cannot perform t-test.");
-            const tStat = tNumerator / tDenominator;
+            const skewStat = getStatus(skew);
+            const kurtStat = getStatus(kurt);
 
-            // Welch-Satterthwaite DF
-            const dfNum = (s1Sq / n1 + s2Sq / n2) ** 2;
-            const dfDen = ((s1Sq / n1) ** 2 / (n1 - 1)) + ((s2Sq / n2) ** 2 / (n2 - 1));
-            if (dfDen === 0) return displayError(id, "Cannot calculate degrees of freedom (division by zero).");
-            const df = dfNum / dfDen;
-
-            const tCrit = getTCritical(df, haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(tStat, tCrit, haSymbol, 't');
-            const graphSVG = drawTDistribution(tStat, tCrit, haSymbol, df);
-            
-            // P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.studentt.cdf(Math.abs(tStat), df));
-            } else if (haSymbol === '<') {
-                pValue = jStat.studentt.cdf(tStat, df);
-            } else {
-                pValue = 1 - jStat.studentt.cdf(tStat, df);
-            }
-            
-            // Cohens d using pooled SD for standard reporting
-            const d = calcCohensD_Independent(xBar1, xBar2, Math.sqrt(s1Sq), Math.sqrt(s2Sq), n1, n2);
-            
-            const apaString = generateAPAReport('two-sample-t', { 
-                M1: xBar1, SD1: Math.sqrt(s1Sq), N1: n1,
-                M2: xBar2, SD2: Math.sqrt(s2Sq), N2: n2,
-                df: df, t: tStat, p: pValue, d: d 
-            });
-
-             const results = formatResults({
-                title: "Independent Two-Sample t-Test Results",
-                h0: `$\\mu_1 ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} \\mu_2$`,
-                h1: `$\\mu_1 ${haSymbol === '!=' ? '\\neq' : haSymbol} \\mu_2$`,
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Sample 1 Mean ($\\bar{x}_1$)", value: `${xBar1.toFixed(4)} ($n_1=${n1})$` },
-                    { label: "Sample 2 Mean ($\\bar{x}_2$)", value: `${xBar2.toFixed(4)} ($n_2=${n2})$` }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$t = ${tStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Degrees of Freedom ($df$)", value: df.toFixed(4) },
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-        
-        // 6. Two-Sample Z-Test
-        function calculateTwoSampleZ() {
-            const id = 'two-sample-z-results';
-            const data1 = parseData(document.getElementById('z2-sample1-data').value);
-            const data2 = parseData(document.getElementById('z2-sample2-data').value);
-            const sigma1 = Number(document.getElementById('z2-pop-sd1').value);
-            const sigma2 = Number(document.getElementById('z2-pop-sd2').value);
-            const haSymbol = document.getElementById('z2-ha-symbol').value;
-            const h0Symbol = document.getElementById('z2-h0-symbol').value;
-            
-            if (data1.length < 1 || data2.length < 1) return displayError(id, "Please enter at least one data point for *both* samples.");
-            if (isNaN(sigma1) || sigma1 <= 0) return displayError(id, "Invalid $\\sigma_1 > 0$.");
-            if (isNaN(sigma2) || sigma2 <= 0) return displayError(id, "Invalid $\\sigma_2 > 0$.");
-
-            const n1 = data1.length, xBar1 = mean(data1);
-            const n2 = data2.length, xBar2 = mean(data2);
-            
-            const zNumerator = (xBar1 - xBar2);
-            const zDenominator = Math.sqrt((sigma1**2 / n1) + (sigma2**2 / n2));
-            const zStat = zNumerator / zDenominator;
-            const zCrit = getZCritical(haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(zStat, zCrit, haSymbol, 'z');
-            const graphSVG = drawNormalDistribution(zStat, zCrit, haSymbol);
-
-            // P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.normal.cdf(Math.abs(zStat), 0, 1));
-            } else if (haSymbol === '<') {
-                pValue = jStat.normal.cdf(zStat, 0, 1);
-            } else {
-                pValue = 1 - jStat.normal.cdf(zStat, 0, 1);
-            }
-            
-            // Calc Sample SDs for report
-            const s1 = stdev(data1);
-            const s2 = stdev(data2);
-            
-            const apaString = generateAPAReport('two-sample-z', { 
-                M1: xBar1, SD1: s1, N1: n1,
-                M2: xBar2, SD2: s2, N2: n2,
-                z: zStat, p: pValue 
-            });
-
-             const results = formatResults({
-                title: "Independent Two-Sample Z-Test Results",
-                h0: `$\\mu_1 ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} \\mu_2$`,
-                h1: `$\\mu_1 ${haSymbol === '!=' ? '\\neq' : haSymbol} \\mu_2$`,
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Sample 1 Mean ($\\bar{x}_1$)", value: `${xBar1.toFixed(4)} ($n_1=${n1})$` },
-                    { label: "Sample 2 Mean ($\\bar{x}_2$)", value: `${xBar2.toFixed(4)} ($n_2=${n2})$` },
-                    { label: "Pop SD 1 ($\\sigma_1$)", value: sigma1 },
-                    { label: "Pop SD 2 ($\\sigma_2$)", value: sigma2 }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$z = ${zStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-        
-        // 7. Paired t-Test
-        function calculatePairedT() {
-            const id = 'paired-t-results';
-            const data1 = parseData(document.getElementById('tp-sample1-data').value);
-            const data2 = parseData(document.getElementById('tp-sample2-data').value);
-            const haSymbol = document.getElementById('tp-ha-symbol').value;
-            const h0Symbol = document.getElementById('tp-h0-symbol').value;
-            
-            if (data1.length !== data2.length || data1.length < 2) {
-                return displayError(id, `Samples must have equal length and at least 2 pairs. (Sample 1 has ${data1.length}, Sample 2 has ${data2.length})`);
-            }
-            
-            const differences = data1.map((val, i) => val - data2[i]);
-            
-            // Now, it's just a One-Sample t-Test on the differences with mu0 = 0
-            const n = differences.length;
-            const dBar = mean(differences);
-            const s_d = stdev(differences);
-            const df = n - 1;
-            
-            if (s_d === 0) return displayError(id, "Standard deviation of differences is zero. Cannot perform t-test.");
-            
-            const tStat = (dBar - 0) / (s_d / Math.sqrt(n));
-            const tCrit = getTCritical(df, haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(tStat, tCrit, haSymbol, 't');
-            const graphSVG = drawTDistribution(tStat, tCrit, haSymbol, df);
-            
-            // P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.studentt.cdf(Math.abs(tStat), df));
-            } else if (haSymbol === '<') {
-                pValue = jStat.studentt.cdf(tStat, df);
-            } else {
-                pValue = 1 - jStat.studentt.cdf(tStat, df);
-            }
-            
-            // Calc d = dBar / sd
-            const d = Math.abs(dBar / s_d);
-
-            const apaString = generateAPAReport('paired-t', { Mdiff: dBar, SDdiff: s_d, N: n, df: df, t: tStat, p: pValue, d: d });
-
-            const results = formatResults({
-                title: "Paired Sample t-Test Results",
-                h0: `$\\mu_{\\text{diff}} ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} 0$`,
-                h1: `$\\mu_{\\text{diff}} ${haSymbol === '!=' ? '\\neq' : haSymbol} 0$`,
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Mean of Differences ($\\bar{d}$)", value: dBar.toFixed(4) },
-                    { label: "StDev of Differences ($s_d$)", value: s_d.toFixed(4) },
-                    { label: "Number of Pairs ($n$)", value: n }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$t = ${tStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Degrees of Freedom ($df$)", value: df },
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-
-        // 8. Two-Sample Proportion Test
-        function calculateTwoSampleProportion() {
-            const id = 'two-sample-proportion-results';
-            const x1 = Number(document.getElementById('p2-successes1').value);
-            const n1 = Number(document.getElementById('p2-n1').value);
-            const x2 = Number(document.getElementById('p2-successes2').value);
-            const n2 = Number(document.getElementById('p2-n2').value);
-            const haSymbol = document.getElementById('p2-ha-symbol').value;
-            const h0Symbol = document.getElementById('p2-h0-symbol').value;
-
-            if (isNaN(x1) || x1 < 0 || isNaN(n1) || n1 <= 0 || x1 > n1) return displayError(id, "Invalid Sample 1 inputs.");
-            if (isNaN(x2) || x2 < 0 || isNaN(n2) || n2 <= 0 || x2 > n2) return displayError(id, "Invalid Sample 2 inputs.");
-
-            const p_hat1 = x1 / n1;
-            const p_hat2 = x2 / n2;
-            const p_pool = (x1 + x2) / (n1 + n2);
-            
-            const zNumerator = p_hat1 - p_hat2;
-            const zDenominator = Math.sqrt(p_pool * (1 - p_pool) * (1/n1 + 1/n2));
-            if (zDenominator === 0) return displayError(id, "Pooled variance is zero. Cannot perform test.");
-            
-            const zStat = zNumerator / zDenominator;
-            const zCrit = getZCritical(haSymbol);
-            
-            const { decision, criticalLine, tailTypeDisplay } = getDecision(zStat, zCrit, haSymbol, 'z');
-            const graphSVG = drawNormalDistribution(zStat, zCrit, haSymbol);
-
-            // P-value
-            let pValue;
-            if (haSymbol === '!=') {
-                pValue = 2 * (1 - jStat.normal.cdf(Math.abs(zStat), 0, 1));
-            } else if (haSymbol === '<') {
-                pValue = jStat.normal.cdf(zStat, 0, 1);
-            } else {
-                pValue = 1 - jStat.normal.cdf(zStat, 0, 1);
-            }
-            
-            const apaString = generateAPAReport('two-sample-prop', { p1: p_hat1, p2: p_hat2, N1: n1, N2: n2, z: zStat, p: pValue });
-
-             const results = formatResults({
-                title: "Independent Two-Sample Proportion Z-Test Results",
-                h0: `$p_1 ${h0Symbol.includes('>=') ? '\\ge' : h0Symbol.includes('<=') ? '\\le' : '='} p_2$`,
-                h1: `$p_1 ${haSymbol === '!=' ? '\\neq' : haSymbol} p_2$`,
-                tailType: tailTypeDisplay,
-                stats: [
-                    { label: "Sample 1 Prop. ($\\hat{p}_1$)", value: `${p_hat1.toFixed(4)} (${x1}/${n1})$` },
-                    { label: "Sample 2 Prop. ($\\hat{p}_2$)", value: `${p_hat2.toFixed(4)} (${x2}/${n2})$` },
-                    { label: "Pooled Prop. ($\\hat{p}_{pool}$)", value: p_pool.toFixed(4) }
-                ],
-                testStatLabel: "Test Statistic",
-                testStat: `$z = ${zStat.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" },
-                    { label: "P-value", value: formatAPA_PValue(pValue) },
-                    { label: `Critical Value(s)`, value: criticalLine }
-                ],
-                graph: graphSVG,
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-        
-        // 9. Mann-Whitney U Test
-        function calculateMannWhitney() {
-            const id = 'mann-whitney-results';
-            const data1 = parseData(document.getElementById('mw-sample1-data').value);
-            const data2 = parseData(document.getElementById('mw-sample2-data').value);
-            const haSymbol = document.getElementById('mw-ha-symbol').value;
-            const h0Symbol = document.getElementById('mw-h0-symbol').value;
-
-            if (data1.length < 1 || data2.length < 1) return displayError(id, "Please enter data for both samples.");
-
-            // 1. Calculate U statistic manually
-            const { U, R1, R2, n1, n2 } = calculateUStatistic(data1, data2);
-
-            let alt = 'two-sided';
-            if (haSymbol === '<') alt = 'less';
-            if (haSymbol === '>') alt = 'greater';
-
-            // 2. Compute p-value using normal approximation (for non-small samples)
-            function mannWhitneyPValue(U, n1, n2, alternative = 'two-sided') {
-                const mu = n1 * n2 / 2;
-                // Calculate variance with tie correction, if necessary. For simplicity, we use the standard formula.
-                const sigma = Math.sqrt(n1 * n2 * (n1 + n2 + 1) / 12);
-                
-                // Continuity correction (0.5 adjustment in the numerator)
-                let z;
-                
-                if (U > mu) {
-                    z = (U - mu - 0.5) / sigma;
-                } else if (U < mu) {
-                    z = (U - mu + 0.5) / sigma;
-                } else {
-                    z = 0;
-                }
-                
-                if (alternative === 'two-sided') {
-                    // Two-tailed test uses the area outside +/-|Z|
-                    return 2 * (1 - jStat.normal.cdf(Math.abs(z), 0, 1));
-                } else if (alternative === 'less') {
-                    // Left-tailed test
-                    return jStat.normal.cdf(z, 0, 1);
-                } else { // 'greater'
-                    // Right-tailed test
-                    return 1 - jStat.normal.cdf(z, 0, 1);
-                }
-            }
-
-            const p = mannWhitneyPValue(U, n1, n2, alt);
-
-            let decision = '';
-            if (p < 0.05) {
-                decision = `<span class="text-red-600 font-bold">Reject $H_0$</span> ($p < 0.05$)`;
-            } else {
-                decision = `<span class="text-green-600 font-bold">Fail to Reject $H_0$</span> ($p \ge 0.05$)`;
-            }
-            
-            const apaString = generateAPAReport('mann-whitney', { stat: U, p: p });
-
-            const results = formatResults({
-                title: "Mann-Whitney U Test Results (Normal Approximation)",
-                h0: `${h0Symbol.replace('H₀: ', '')}`,
-                h1: `Distributions are ${haSymbol === '!=' ? 'not equal' : haSymbol === '<' ? 'shifted left' : 'shifted right'}`,
-                tailType: alt,
-                stats: [
-                    { label: "Sample 1 Size ($n_1$)", value: n1 },
-                    { label: "Sample 2 Size ($n_2$)", value: n2 },
-                    { label: "Rank Sum $R_1$", value: R1.toFixed(2) },
-                    { label: "Rank Sum $R_2$", value: R2.toFixed(2) },
-                ],
-                testStatLabel: "Test Statistic (U)",
-                testStat: `$U = ${U.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "p-value (Approx.)", value: `$${p.toFixed(6)}$` },
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" }
-                ],
-                conclusion: decision,
-                apa: apaString
-            });
-
-            displayResult(id, results);
-        }
-
-        
-        // 10. Wilcoxon Signed-Rank Test (Paired)
-        function calculateWilcoxonPaired() {
-            const id = 'wilcoxon-paired-results';
-            const data1 = parseData(document.getElementById('wp-sample1-data').value);
-            const data2 = parseData(document.getElementById('wp-sample2-data').value);
-            const haSymbol = document.getElementById('wp-ha-symbol').value;
-            const h0Symbol = document.getElementById('wp-h0-symbol').value;
-            
-            if (data1.length !== data2.length || data1.length < 1) {
-                return displayError(id, `Samples must have equal length. (Sample 1 has ${data1.length}, Sample 2 has ${data2.length})`);
-            }
-            
-            // Calculate differences for the Wilcoxon test
-            const differences = data1.map((val, i) => val - data2[i]);
-            
-            let alt = 'two-sided';
-            if (haSymbol === '<') alt = 'less';
-            if (haSymbol === '>') alt = 'greater';
-
-            // Correct jStat function for Wilcoxon Signed-Rank
-            const { T, p } = jStat.wilcoxonsignedrank(differences, 0, alt);
-            
-            let decision = '';
-            if (p < 0.05) {
-                decision = `<span class="text-red-600 font-bold">Reject $H_0$</span> ($p < 0.05$)`;
-            } else {
-                decision = `<span class="text-green-600 font-bold">Fail to Reject $H_0$</span> ($p \ge 0.05$)`;
-            }
-
-            const apaString = generateAPAReport('wilcoxon', { stat: T, p: p });
-
-             const results = formatResults({
-                title: "Wilcoxon Signed-Rank Test Results",
-                h0: `${h0Symbol.replace('H₀: ', '')}`,
-                h1: `Distributions are ${haSymbol === '!=' ? 'not equal' : haSymbol === '<' ? 'shifted left' : 'shifted right'}`,
-                tailType: alt,
-                stats: [
-                    { label: "Number of Pairs ($n$)", value: data1.length },
-                    { label: "Mean Difference", value: mean(differences).toFixed(4) }
-                ],
-                testStatLabel: "Test Statistic (T)",
-                testStat: `$T = ${T.toFixed(4)}$`,
-                decisionCriteria: [
-                    { label: "p-value", value: `$${p.toFixed(6)}$` },
-                    { label: "Significance Level ($\\alpha$)", value: "0.05" }
-                ],
-                conclusion: decision,
-                apa: apaString
-            });
-            displayResult(id, results);
-        }
-
-        // --- Decision & Formatting Helpers ---
-        
-        function getDecision(stat, crit, tailType, statSymbol) {
-            const statAbs = Math.abs(stat);
-            const critAbs = Math.abs(crit);
-            let decision = '', isReject = false, criticalLine = '', tailTypeDisplay = '';
-
-            if (tailType === '!=') {
-                if (statAbs > critAbs) isReject = true;
-                criticalLine = `$\\pm ${critAbs.toFixed(4)}$`;
-                tailTypeDisplay = 'Two-Tailed';
-            } else if (tailType === '<') {
-                if (stat < -critAbs) isReject = true;
-                criticalLine = `$${(-critAbs).toFixed(4)}$`;
-                tailTypeDisplay = 'Left-Tailed';
-            } else if (tailType === '>') {
-                if (stat > critAbs) isReject = true;
-                criticalLine = `$${critAbs.toFixed(4)}$`;
-                tailTypeDisplay = 'Right-Tailed';
-            }
-
-            if (isReject) {
-                decision = `<span class="text-red-600 font-bold">Reject $H_0$</span> (${statSymbol}-statistic falls in the rejection zone)`;
-            } else {
-                decision = `<span class="text-green-600 font-bold">Fail to Reject $H_0$</span> (${statSymbol}-statistic is NOT in the rejection zone)`;
-            }
-            return { decision, criticalLine, tailTypeDisplay };
-        }
-        
-        function formatResults(res) {
-            // Escape single quotes and newlines for the inline onclick handler
-            // This fixes SyntaxError: Invalid or unexpected token caused by multiline strings in onclick
-            const safeApa = res.apa ? res.apa.replace(/'/g, "\\'").replace(/\n/g, "\\n") : '';
+            const histSvg = createHistogramSVG(data);
 
             return `
-                <p class="font-bold text-indigo-700">${res.title}</p>
-                <div class="mt-2 p-3 border border-indigo-300 rounded-lg bg-indigo-100">
-                    <p class="font-semibold">Hypotheses:</p>
-                    <p>$H_0$: ${res.h0} | $H_1$: ${res.h1} (${res.tailType})</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
-                    <div class="p-3 border border-gray-300 rounded-lg bg-gray-50 md:col-span-1">
-                        <p class="font-semibold text-gray-800 mb-1">Sample Statistics</p>
-                        <ul class="list-none space-y-0.5 text-sm">
-                            ${res.stats.map(s => `<li><span class="font-medium">${s.label}:</span> ${s.value}</li>`).join('')}
-                        </ul>
+                <div class="lab-box">
+                    <h4 class="font-bold text-lg text-gray-800 border-b pb-2 mb-3 truncate" title="${title}">${title}</h4>
+                    <div class="mb-4">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Frequency Histogram</p>
+                        ${histSvg}
                     </div>
-                    <div class="p-3 border border-gray-300 rounded-lg bg-gray-50 md:col-span-1">
-                        <p class="font-semibold text-gray-800 mb-1">${res.testStatLabel}</p>
-                        <p class="text-xl font-bold text-primary">${res.testStat}</p>
+                    <div class="bg-gray-50 p-3 rounded mb-4 text-sm border border-gray-200">
+                        <div class="flex justify-between items-center border-b border-gray-200 pb-2 mb-2">
+                             <div class="text-center w-1/2 border-r border-gray-200">
+                                <span class="block text-gray-500 text-xs uppercase">Mean</span>
+                                <span class="font-mono font-bold text-lg">${mean.toFixed(2)}</span>
+                             </div>
+                             <div class="text-center w-1/2">
+                                <span class="block text-gray-500 text-xs uppercase">Median</span>
+                                <span class="font-mono font-bold text-lg">${median.toFixed(2)}</span>
+                             </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-x-4 gap-y-1 mb-2">
+                            <div class="flex justify-between"><span>Sample Size (n):</span> <span class="font-mono font-bold">${n}</span></div>
+                            <div class="flex justify-between"><span>Std Dev (SD):</span> <span class="font-mono">${sd.toFixed(2)}</span></div>
+                        </div>
+                        <div class="border-t border-gray-200 pt-2 space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span>Skewness:</span> 
+                                <div class="text-right">
+                                    <span class="font-mono font-bold ${skewStat.color}">${skew.toFixed(3)}</span>
+                                    <div class="text-[10px] ${skewStat.color}">${skewStat.text}</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Excess Kurtosis:</span> 
+                                <div class="text-right">
+                                    <span class="font-mono font-bold ${kurtStat.color}">${kurt.toFixed(3)}</span>
+                                    <div class="text-[10px] ${kurtStat.color}">${kurtStat.text}</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-3 border border-gray-300 rounded-lg bg-gray-50 md:col-span-1">
-                        <p class="font-semibold text-gray-800 mb-1">Decision Criteria</p>
-                        <ul class="list-none space-y-0.5 text-sm">
-                            ${res.decisionCriteria.map(s => `<li><span class="font-medium">${s.label}:</span> ${s.value}</li>`).join('')}
-                        </ul>
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Normality Checklist</p>
+                        <label class="checklist-item p-2 hover:bg-gray-50 rounded border border-transparent hover:border-gray-200 transition-colors cursor-pointer">
+                            <input type="checkbox" ${n >= 30 ? 'checked' : ''}>
+                            <span class="${n >= 30 ? 'text-green-700 font-medium' : 'text-gray-700'}">Is the sample size ($n$) 30 or greater?</span>
+                        </label>
+                        <label class="checklist-item p-2 hover:bg-gray-50 rounded border border-transparent hover:border-gray-200 transition-colors cursor-pointer">
+                            <input type="checkbox" ${Math.abs(skew) <= 2 ? 'checked' : ''}>
+                            <span class="${Math.abs(skew) <= 2 ? 'text-green-700 font-medium' : 'text-gray-700'}">Is Skewness within acceptable range (-2 to +2)?</span>
+                        </label>
+                         <label class="checklist-item p-2 hover:bg-gray-50 rounded border border-transparent hover:border-gray-200 transition-colors cursor-pointer">
+                            <input type="checkbox" ${Math.abs(kurt) <= 2 ? 'checked' : ''}>
+                            <span class="${Math.abs(kurt) <= 2 ? 'text-green-700 font-medium' : 'text-gray-700'}">Is Excess Kurtosis within acceptable range (-2 to +2)?</span>
+                        </label>
+                        <label class="checklist-item p-2 hover:bg-gray-50 rounded border border-transparent hover:border-gray-200 transition-colors cursor-pointer">
+                            <input type="checkbox">
+                            <span class="text-gray-700">Does the histogram look roughly symmetric (bell-shaped)?</span>
+                        </label>
+                        <label class="checklist-item p-2 hover:bg-gray-50 rounded border border-transparent hover:border-gray-200 transition-colors cursor-pointer">
+                            <input type="checkbox">
+                            <span class="text-gray-700">Are there no extreme outliers present in the data?</span>
+                        </label>
+                        <label class="checklist-item p-2 hover:bg-gray-50 rounded border border-transparent hover:border-gray-200 transition-colors cursor-pointer">
+                             <input type="checkbox" ${diff < sd ? 'checked' : ''}>
+                             <span class="${diff < sd ? 'text-green-700 font-medium' : 'text-gray-700'}">
+                                Is the difference between Mean and Median (${diff.toFixed(2)}) significantly small compared to the SD (${sd.toFixed(2)})?
+                             </span>
+                        </label>
                     </div>
                 </div>
-                
-                ${res.graph ? `
-                <div class="distribution-graph mt-4 p-3 border-4 border-indigo-300">
-                    <p class="text-center font-semibold mb-2 text-gray-700">Distribution Visualization ($\\alpha = 0.05$)</p>
-                    ${res.graph}
-                </div>` : ''}
-
-                <p class="mt-3 font-bold">Hypothesis Conclusion:</p>
-                <p class="mb-4">${res.conclusion}</p>
-
-                ${res.apa ? `
-                <div class="mt-4 pt-4 border-t border-gray-200">
-                    <button onclick="copyAPA('${safeApa}')" class="btn-secondary text-xs w-full md:w-auto flex items-center justify-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                        </svg>
-                        Copy APA Result
-                    </button>
-                </div>
-                ` : ''}
             `;
         }
+
+        // --- HOMOGENEITY LAB LOGIC (UPDATED) ---
+
+        function updateHomogeneityStatus(status) {
+            const el = document.getElementById('homogeneity-status');
+            if (status === 'equal-var') {
+                el.innerText = "Equal Variances";
+                el.className = "text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-700 border border-green-200";
+            } else if (status === 'unequal-var') {
+                el.innerText = "Unequal Variances";
+                el.className = "text-xs font-bold px-2 py-1 rounded bg-indigo-100 text-indigo-700 border border-indigo-200";
+            } else {
+                el.innerText = "Decision Pending";
+                el.className = "text-xs font-bold px-2 py-1 rounded bg-gray-200 text-gray-600";
+            }
+        }
+
+        function launchHomogeneityLab() {
+            try {
+                // Get data via unified helper
+                const { d1, d2, n1, n2 } = getTwoSampleData();
+                if (d1.length < 2 || d2.length < 2) throw new Error("Enter valid data for both groups first.");
+                
+                // Cache for median alignment toggle
+                homogeneityCache = { d1, d2, n1, n2 };
+                document.getElementById('alignMedianCheck').checked = false;
+
+                // Render
+                renderHomogeneityViz(d1, d2, n1, n2, false);
+                document.getElementById('homogeneity-lab-modal').classList.remove('hidden');
+
+            } catch (e) {
+                alert(e.message);
+            }
+        }
         
+        function toggleBoxplotAlign() {
+            if(!homogeneityCache) return;
+            const align = document.getElementById('alignMedianCheck').checked;
+            renderHomogeneityViz(homogeneityCache.d1, homogeneityCache.d2, homogeneityCache.n1, homogeneityCache.n2, align);
+        }
+
+        function renderHomogeneityViz(d1, d2, name1, name2, align) {
+            // Calculate Stats
+            const s1 = jStat.stdev(d1, true);
+            const s2 = jStat.stdev(d2, true);
+            const len1 = d1.length;
+            const len2 = d2.length;
+            
+            // Boxplot SVG
+            const svg = createBoxplotSVG(d1, d2, name1, name2, align);
+            document.getElementById('homogeneity-viz').innerHTML = svg;
+
+            // Populate Stats Grid
+            const largerSD = Math.max(s1, s2);
+            const smallerSD = Math.min(s1, s2);
+            const isDouble = largerSD < (2 * smallerSD);
+            const areNsSimilar = (Math.abs(len1 - len2) / Math.max(len1, len2)) < 0.1; 
+            
+            document.getElementById('homogeneity-stats-grid').innerHTML = `
+                 <div class="bg-gray-100 p-4 rounded text-sm">
+                    <h4 class="font-bold border-b border-gray-300 mb-2 pb-1">Group Statistics</h4>
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                         <div class="font-semibold text-gray-600 truncate" title="${name1}">${name1}:</div>
+                         <div>n = ${len1}, s = ${s1.toFixed(3)}</div>
+                         <div class="font-semibold text-gray-600 truncate" title="${name2}">${name2}:</div>
+                         <div>n = ${len2}, s = ${s2.toFixed(3)}</div>
+                    </div>
+                </div>
+                 <div class="bg-white p-4 rounded text-sm border border-gray-200">
+                    <h4 class="font-bold border-b border-gray-300 mb-2 pb-1">Checklist</h4>
+                    <div class="space-y-2">
+                         <label class="checklist-item">
+                            <input type="checkbox">
+                            <span>Do the box lengths (IQR) look roughly similar?</span>
+                         </label>
+                         <label class="checklist-item">
+                            <input type="checkbox" ${isDouble ? 'checked' : ''}>
+                            <span class="${isDouble ? 'text-green-700 font-medium' : ''}">Is the larger SD (${largerSD.toFixed(2)}) less than double the smaller SD (${(smallerSD*2).toFixed(2)})?</span>
+                         </label>
+                         <label class="checklist-item">
+                            <input type="checkbox" ${areNsSimilar ? 'checked' : ''}>
+                            <span class="${areNsSimilar ? 'text-green-700 font-medium' : ''}">Are sample sizes roughly equal? ($n_1 \\approx n_2$)</span>
+                         </label>
+                         <div class="text-xs text-gray-500 italic mt-2 bg-yellow-50 p-2 rounded border border-yellow-100">
+                            <strong>Note:</strong> If sample sizes are roughly equal, the t-test is robust and can tolerate more difference in variability.
+                         </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function finalizeHomogeneity(decision) {
+            document.getElementById('homogeneity-decision').value = decision;
+            updateHomogeneityStatus(decision);
+            closeModal('homogeneity-lab-modal');
+        }
+
+        function createBoxplotSVG(d1, d2, name1, name2, align) {
+             let vals1 = d1;
+             let vals2 = d2;
+             let refLine = null;
+
+             // Alignment Logic
+             if (align) {
+                 const m1 = jStat.median(d1);
+                 const m2 = jStat.median(d2);
+                 vals1 = d1.map(v => v - m1);
+                 vals2 = d2.map(v => v - m2);
+                 refLine = 0;
+             }
+
+             const allData = [...vals1, ...vals2];
+             const min = Math.min(...allData);
+             const max = Math.max(...allData);
+             const padding = (max - min) * 0.1 || 1;
+             const rangeMin = min - padding;
+             const rangeMax = max + padding;
+             const range = rangeMax - rangeMin;
+
+             const w = 600;
+             const h = 200;
+             const mapX = (val) => ((val - rangeMin) / range) * w;
+             
+             const drawBox = (data, y, color, label) => {
+                 const q1 = jStat.percentile(data, 0.25);
+                 const med = jStat.median(data);
+                 const q3 = jStat.percentile(data, 0.75);
+                 const minV = Math.min(...data); 
+                 const maxV = Math.max(...data);
+                 
+                 const boxH = 40;
+                 return `
+                    <g>
+                        <text x="10" y="${y + boxH/2 + 5}" font-size="12" font-weight="bold" fill="#374151">${label.substring(0,15)}</text>
+                        <line x1="${mapX(minV)}" y1="${y + boxH/2}" x2="${mapX(q1)}" y2="${y + boxH/2}" stroke="black" stroke-width="1.5" />
+                        <line x1="${mapX(q3)}" y1="${y + boxH/2}" x2="${mapX(maxV)}" y2="${y + boxH/2}" stroke="black" stroke-width="1.5" />
+                        <line x1="${mapX(minV)}" y1="${y + 10}" x2="${mapX(minV)}" y2="${y + boxH - 10}" stroke="black" stroke-width="1.5" />
+                        <line x1="${mapX(maxV)}" y1="${y + 10}" x2="${mapX(maxV)}" y2="${y + boxH - 10}" stroke="black" stroke-width="1.5" />
+                        <rect x="${mapX(q1)}" y="${y}" width="${mapX(q3) - mapX(q1)}" height="${boxH}" fill="${color}" stroke="black" opacity="0.7" />
+                        <line x1="${mapX(med)}" y1="${y}" x2="${mapX(med)}" y2="${y + boxH}" stroke="black" stroke-width="3" />
+                    </g>
+                 `;
+             };
+             
+             let refLineSvg = '';
+             if (align && refLine !== null) {
+                 const x0 = mapX(0);
+                 refLineSvg = `<line x1="${x0}" y1="0" x2="${x0}" y2="${h-20}" stroke="#10b981" stroke-width="2" stroke-dasharray="4" />`;
+             }
+
+             return `
+                <svg width="100%" height="150" viewBox="0 0 ${w} ${h}">
+                    ${refLineSvg}
+                    ${drawBox(vals1, 20, '#6366f1', name1)}
+                    ${drawBox(vals2, 90, '#f43f5e', name2)}
+                    <line x1="0" y1="${h-20}" x2="${w}" y2="${h-20}" stroke="#9ca3af" />
+                    <text x="0" y="${h-5}" font-size="10">${rangeMin.toFixed(1)}</text>
+                    <text x="${w}" y="${h-5}" text-anchor="end" font-size="10">${rangeMax.toFixed(1)}</text>
+                    ${align ? `<text x="${mapX(0)}" y="${h-5}" text-anchor="middle" font-size="10" fill="#10b981" font-weight="bold">Median (0)</text>` : ''}
+                </svg>
+             `;
+        }
+
+        function createHistogramSVG(data) {
+            const width = 280;
+            const height = 100;
+            const padding = 2;
+            const min = Math.min(...data);
+            const max = Math.max(...data);
+            const binCount = Math.max(5, Math.ceil(Math.log2(data.length) + 1));
+            const range = max - min || 1;
+            const binWidth = range / binCount;
+            const bins = new Array(binCount).fill(0);
+            data.forEach(x => {
+                let idx = Math.floor((x - min) / binWidth);
+                if (idx >= binCount) idx = binCount - 1;
+                bins[idx]++;
+            });
+            const maxFreq = Math.max(...bins);
+            const barWidth = width / binCount;
+            let rects = "";
+            bins.forEach((count, i) => {
+                const barH = (count / maxFreq) * height;
+                const x = i * barWidth;
+                const y = height - barH;
+                rects += `<rect x="${x + padding}" y="${y}" width="${Math.max(0, barWidth - padding)}" height="${barH}" fill="#6366f1" opacity="0.8" />`;
+            });
+            return `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="background:#f1f5f9; border-radius:4px;">${rects}</svg>`;
+        }
+
+
+        // --- ANALYSIS CONTROLLER ---
+
+        function runAnalysis() {
+            document.getElementById('error-msg').classList.add('hidden');
+            
+            try {
+                let result;
+                if (currentMode === 'one-sample') {
+                    const status = document.getElementById('normality-1').value;
+                    const type = document.querySelector('input[name="os_data_type"]:checked').value;
+                    if (type === 'numeric' && status === 'pending') {
+                        throw new Error("Please click 'Check Data Distribution' and make a decision on normality first.");
+                    }
+                    result = analyzeOneSample();
+                } else {
+                    const normStatus = document.getElementById('normality-2').value;
+                    if (normStatus === 'pending') {
+                         throw new Error("Please click 'Check Data Distribution' and make a decision on normality first.");
+                    }
+                    // For independent, check homogeneity decision
+                    const isPaired = document.querySelector('input[name="rel_type"]:checked').value === 'paired';
+                    if (!isPaired && normStatus === 'normal') {
+                        const homoStatus = document.getElementById('homogeneity-decision').value;
+                        // Optional: force user to click check homogeneity? For now assume equal default if not clicked, or could force.
+                        // Let's assume default is fine, but maybe add a warning if pending? 
+                        // The button initializes to 'equal-var' so it's safe.
+                    }
+                    result = analyzeTwoSample();
+                }
+
+                if (result) renderResult(result);
+
+            } catch (e) {
+                showError(e.message);
+                console.error(e);
+            }
+        }
+
+        // --- PROBABILITY HELPERS ---
+
+        function getPFromZ(z, tail) {
+            const cdf = jStat.normal.cdf(z, 0, 1);
+            if (tail === 'greater') return 1 - cdf;
+            if (tail === 'less') return cdf;
+            return 2 * (1 - jStat.normal.cdf(Math.abs(z), 0, 1));
+        }
+
+        function getPFromT(t, df, tail) {
+            const cdf = jStat.studentt.cdf(t, df);
+            if (tail === 'greater') return 1 - cdf;
+            if (tail === 'less') return cdf;
+            return 2 * (1 - jStat.studentt.cdf(Math.abs(t), df));
+        }
+
+        // Helper to format tail for display
+        function formatTail(tail) {
+            if (tail === 'greater') return 'Right-Tailed';
+            if (tail === 'less') return 'Left-Tailed';
+            return 'Two-Tailed';
+        }
+
+        // --- ONE SAMPLE ANALYSIS ---
+
+        function analyzeOneSample() {
+            const dataType = document.querySelector('input[name="os_data_type"]:checked').value;
+            const tail = document.getElementById('tail-1').value;
+
+            if (dataType === 'proportion') {
+                return calculateProportionTest(tail);
+            }
+
+            const dataStr = document.getElementById('sample-data-1').value;
+            const h0Str = document.getElementById('h0-value').value;
+            const status = document.getElementById('normality-1').value;
+            
+            const data = parseData(dataStr);
+            if (data.length < 2) throw new Error("Please enter at least 2 valid numbers.");
+            if (!h0Str || h0Str.trim() === "") {
+                document.getElementById('h0-value').focus();
+                throw new Error("Please enter a numeric hypothesized value ($H_0$).");
+            }
+            const h0 = Number(h0Str);
+            if (isNaN(h0)) {
+                document.getElementById('h0-value').focus();
+                throw new Error("Hypothesized value must be a valid number.");
+            }
+
+            if (status === 'normal') {
+                const n = data.length;
+                const mean = jStat.mean(data);
+                const sd = jStat.stdev(data, true);
+                const t = (mean - h0) / (sd / Math.sqrt(n));
+                const p = getPFromT(t, n - 1, tail);
+
+                return {
+                    name: "One-Sample t-test",
+                    desc: `Parametric test (${formatTail(tail)} hypothesis) comparing mean to ${h0}.`,
+                    stats: [
+                        { label: "Sample Size (n)", value: n },
+                        { label: "Mean", value: mean.toFixed(2) },
+                        { label: "t-statistic", value: t.toFixed(3) },
+                        { label: "df", value: n - 1 }
+                    ],
+                    p: p,
+                    alpha: 0.05,
+                    apa: `t(${n-1}) = ${t.toFixed(2)}, p = ${formatP(p)}`,
+                    isNormal: true,
+                    testStat: t,
+                    tail: tail
+                };
+            } else {
+                const npType = document.querySelector('input[name="np1_type"]:checked').value;
+                if (npType === 'sign') {
+                    return calculateSignTest(data, h0, tail);
+                } else {
+                    return calculateWilcoxonSignedRankOneSample(data, h0, tail);
+                }
+            }
+        }
+
+        function calculateProportionTest(tail) {
+            const xStr = document.getElementById('prop-x').value;
+            const nStr = document.getElementById('prop-n').value;
+            const p0Str = document.getElementById('prop-p0').value;
+            if(!xStr || !nStr || !p0Str) throw new Error("Please fill in Successes, Sample Size, and Hypothesized P.");
+            const x = Number(xStr);
+            const n = Number(nStr);
+            const p0 = Number(p0Str);
+            if (x < 0 || n <= 0 || x > n) throw new Error("Invalid inputs: x must be between 0 and n.");
+            if (p0 <= 0 || p0 >= 1) throw new Error("Hypothesized P must be between 0 and 1.");
+            const isSmall = (n * p0 < 10) || (n * (1 - p0) < 10);
+            
+            if (isSmall) {
+                let p;
+                if (tail === 'greater') {
+                    p = 1 - jStat.binomial.cdf(x - 1, n, p0);
+                } else if (tail === 'less') {
+                    p = jStat.binomial.cdf(x, n, p0);
+                } else {
+                    const p_left = jStat.binomial.cdf(x, n, p0);
+                    const p_right = 1 - jStat.binomial.cdf(x - 1, n, p0);
+                    p = 2 * Math.min(p_left, p_right);
+                }
+                if (p > 1) p = 1.0;
+                return {
+                    name: "Exact Binomial Test",
+                    desc: `Exact test for small sample proportion (${formatTail(tail)}).`,
+                    stats: [
+                        { label: "Successes (x)", value: x },
+                        { label: "Total (n)", value: n },
+                        { label: "Sample Prop", value: (x/n).toFixed(3) }
+                    ],
+                    p: p,
+                    alpha: 0.05,
+                    apa: `Binomial Test: x = ${x}, n = ${n}, p = ${formatP(p)}`,
+                    isNormal: false,
+                    tail: tail
+                };
+            } else {
+                const p_hat = x / n;
+                const se = Math.sqrt( (p0 * (1 - p0)) / n );
+                let z;
+                if (tail === 'greater') {
+                    z = (p_hat - p0) / se;
+                } else if (tail === 'less') {
+                    z = (p_hat - p0) / se;
+                } else {
+                    z = (p_hat - p0) / se;
+                }
+                const p = getPFromZ(z, tail);
+                return {
+                    name: "One-Sample Z-Test for Proportions",
+                    desc: `Parametric test for proportion (${formatTail(tail)}) vs $P_0=${p0}$.`,
+                    stats: [
+                        { label: "Sample Prop", value: p_hat.toFixed(3) },
+                        { label: "Z statistic", value: z.toFixed(3) },
+                        { label: "SE", value: se.toFixed(4) }
+                    ],
+                    p: p,
+                    alpha: 0.05,
+                    apa: `Z = ${z.toFixed(2)}, p = ${formatP(p)}`,
+                    isNormal: true,
+                    testStat: z,
+                    tail: tail
+                };
+            }
+        }
+
+        function calculateSignTest(data, h0, tail) {
+            const cleanData = data.filter(x => x !== h0);
+            const n = cleanData.length;
+            if (n === 0) throw new Error("All data points equal the hypothesized value. Cannot perform test.");
+            const positives = cleanData.filter(x => x > h0).length;
+            let p, statName, statVal;
+            if (n < 25) {
+                const k = positives;
+                if (tail === 'greater') {
+                    p = 1 - jStat.binomial.cdf(k - 1, n, 0.5);
+                } else if (tail === 'less') {
+                    p = jStat.binomial.cdf(k, n, 0.5);
+                } else {
+                    const lower = Math.min(k, n - k);
+                    p = 2 * jStat.binomial.cdf(lower, n, 0.5);
+                }
+                if (p > 1) p = 1.0;
+                statName = "k (positives)";
+                statVal = k;
+            } else {
+                let z;
+                const mean = n/2;
+                const sd = Math.sqrt(n)/2;
+                if (tail === 'greater') {
+                    z = (positives - 0.5 - mean) / sd;
+                } else if (tail === 'less') {
+                    z = (positives + 0.5 - mean) / sd;
+                } else {
+                    z = (Math.abs(positives - mean) - 0.5) / sd;
+                }
+                p = getPFromZ(z, tail === 'two-sided' ? 'two-sided' : (tail === 'greater' ? 'greater' : 'less'));
+                statName = "Z";
+                statVal = z;
+            }
+            return {
+                name: "Sign Test",
+                desc: `Non-parametric test for median (${formatTail(tail)}).`,
+                stats: [
+                    { label: "Effective n", value: n },
+                    { label: "Positives", value: positives },
+                    { label: statName, value: statVal.toFixed(3) }
+                ],
+                p: p,
+                alpha: 0.05,
+                apa: `Sign Test: ${statName.charAt(0)} = ${statVal.toFixed(2)}, p = ${formatP(p)}`,
+                isNormal: false,
+                testStat: (statName === "Z") ? statVal : undefined,
+                tail: tail
+            };
+        }
+
+        function calculateWilcoxonSignedRankOneSample(data, h0, tail) {
+            let diffs = data.map(x => x - h0);
+            diffs = diffs.filter(d => d !== 0);
+            const n = diffs.length;
+            if (n === 0) throw new Error("All data points equal H0.");
+            const absDiffs = diffs.map(d => Math.abs(d));
+            let ranked = absDiffs.map((val, i) => ({ val: val, sign: diffs[i] > 0 ? 1 : -1 }));
+            ranked.sort((a, b) => a.val - b.val);
+            let tieSum = 0;
+            let i = 0;
+            while (i < n) {
+                let j = i;
+                while (j < n && ranked[j].val === ranked[i].val) j++;
+                const count = j - i;
+                const avgRank = (i + 1 + j) / 2;
+                for (let k = i; k < j; k++) ranked[k].rank = avgRank;
+                if (count > 1) tieSum += (Math.pow(count, 3) - count);
+                i = j;
+            }
+            const W_pos = ranked.filter(r => r.sign > 0).reduce((sum, r) => sum + r.rank, 0);
+            const W = W_pos; 
+            const expectedW = (n * (n + 1)) / 4;
+            const term1 = n * (n + 1) * (2 * n + 1);
+            const term2 = tieSum / 2;
+            const variance = (term1 - term2) / 24;
+            const sigma = Math.sqrt(variance);
+            let z;
+            if (tail === 'greater') {
+                z = (W - 0.5 - expectedW) / sigma;
+            } else if (tail === 'less') {
+                z = (W + 0.5 - expectedW) / sigma;
+            } else {
+                z = (Math.abs(W - expectedW) - 0.5) / sigma;
+                if (W < expectedW) z = -z;
+            }
+            const p = getPFromZ(z, tail === 'two-sided' ? 'two-sided' : (tail === 'greater' ? 'greater' : 'less'));
+            return {
+                name: "Wilcoxon Signed-Rank Test",
+                desc: `Non-parametric test for median (${formatTail(tail)}).`,
+                stats: [
+                    { label: "Effective n", value: n },
+                    { label: "W statistic (+)", value: W },
+                    { label: "Z (approx)", value: z.toFixed(3) }
+                ],
+                p: p,
+                alpha: 0.05,
+                apa: `Wilcoxon Signed-Rank: Z = ${z.toFixed(2)}, p = ${formatP(p)}`,
+                isNormal: false,
+                testStat: z,
+                tail: tail
+            };
+        }
+
+        // --- TWO SAMPLE LOGIC ---
+
+        function analyzeTwoSample() {
+            const { d1: data1, d2: data2, n1, n2 } = getTwoSampleData();
+            const tail = document.getElementById('tail-2').value;
+            
+            if (data1.length < 2 || data2.length < 2) throw new Error("Both groups need at least 2 data points.");
+            
+            const isPaired = document.querySelector('input[name="rel_type"]:checked').value === 'paired';
+            const status = document.getElementById('normality-2').value;
+
+            if (isPaired) {
+                if (data1.length !== data2.length) throw new Error("Paired data must have equal sample sizes.");
+                
+                if (status === 'normal') {
+                    const diffs = data1.map((v, i) => v - data2[i]);
+                    const meanD = jStat.mean(diffs);
+                    const sdD = jStat.stdev(diffs, true);
+                    const n = diffs.length;
+                    const t = meanD / (sdD / Math.sqrt(n));
+                    const p = getPFromT(t, n - 1, tail);
+
+                    return {
+                        name: "Paired Samples t-test",
+                        desc: `Parametric test (${formatTail(tail)}) for paired mean difference between ${n1} and ${n2}.`,
+                        stats: [
+                            { label: "Pairs (n)", value: n },
+                            { label: "Mean Diff", value: meanD.toFixed(2) },
+                            { label: "t-statistic", value: t.toFixed(3) }
+                        ],
+                        p: p,
+                        alpha: 0.05,
+                        apa: `t(${n-1}) = ${t.toFixed(2)}, p = ${formatP(p)}`,
+                        isNormal: true,
+                        testStat: t,
+                        tail: tail
+                    };
+                } else {
+                    const diffs = data1.map((v, i) => v - data2[i]);
+                    const res = calculateWilcoxonSignedRankOneSample(diffs, 0, tail);
+                    res.name = "Wilcoxon Signed-Rank (Paired)";
+                    res.desc = `Non-parametric test (${formatTail(tail)}) for paired differences between ${n1} and ${n2}.`;
+                    return res;
+                }
+
+            } else {
+                // Independent
+                if (status === 'normal') {
+                    // Check Homogeneity Decision
+                    const homoVar = document.getElementById('homogeneity-decision').value;
+                    const mean1 = jStat.mean(data1);
+                    const mean2 = jStat.mean(data2);
+                    const s1 = jStat.stdev(data1, true); // sample SD
+                    const s2 = jStat.stdev(data2, true);
+                    const len1 = data1.length;
+                    const len2 = data2.length;
+                    
+                    if (homoVar === 'equal-var') {
+                        // Standard Pooled t-test
+                        const v1 = s1 * s1;
+                        const v2 = s2 * s2;
+                        const sp = Math.sqrt( ((len1-1)*v1 + (len2-1)*v2) / (len1+len2-2) );
+                        const se = sp * Math.sqrt(1/len1 + 1/len2);
+                        const t = (mean1 - mean2) / se;
+                        const df = len1 + len2 - 2;
+                        const p = getPFromT(t, df, tail);
+
+                        return {
+                            name: "Independent Samples t-test (Equal Variances)",
+                            desc: `Parametric test (${formatTail(tail)}) comparing ${n1} vs ${n2}, assuming equal variances.`,
+                            stats: [
+                                { label: `Mean (${n1})`, value: mean1.toFixed(2) },
+                                { label: `Mean (${n2})`, value: mean2.toFixed(2) },
+                                { label: "t-statistic", value: t.toFixed(3) },
+                                { label: "df", value: df }
+                            ],
+                            p: p,
+                            alpha: 0.05,
+                            apa: `t(${df}) = ${t.toFixed(2)}, p = ${formatP(p)}`,
+                            isNormal: true,
+                            testStat: t,
+                            tail: tail
+                        };
+                    } else {
+                        // Welch's t-test (Unequal Variances)
+                        const v1 = s1 * s1;
+                        const v2 = s2 * s2;
+                        const se = Math.sqrt(v1/len1 + v2/len2);
+                        const t = (mean1 - mean2) / se;
+                        
+                        // Welch-Satterthwaite df
+                        const num = Math.pow(v1/len1 + v2/len2, 2);
+                        const den = (Math.pow(v1/len1, 2) / (len1-1)) + (Math.pow(v2/len2, 2) / (len2-1));
+                        const df = num / den;
+                        
+                        const p = getPFromT(t, df, tail);
+
+                         return {
+                            name: "Welch's t-test (Unequal Variances)",
+                            desc: `Parametric test (${formatTail(tail)}) comparing ${n1} vs ${n2}, not assuming equal variances.`,
+                            stats: [
+                                { label: `Mean (${n1})`, value: mean1.toFixed(2) },
+                                { label: `Mean (${n2})`, value: mean2.toFixed(2) },
+                                { label: "t-statistic", value: t.toFixed(3) },
+                                { label: "df", value: df.toFixed(2) }
+                            ],
+                            p: p,
+                            alpha: 0.05,
+                            apa: `t(${df.toFixed(2)}) = ${t.toFixed(2)}, p = ${formatP(p)}`,
+                            isNormal: true,
+                            testStat: t,
+                            tail: tail
+                        };
+                    }
+
+                } else {
+                    return calculateMannWhitney(data1, data2, tail, n1, n2);
+                }
+            }
+        }
+
+        function calculateMannWhitney(g1, g2, tail, name1, name2) {
+            const n1 = g1.length;
+            const n2 = g2.length;
+            const N = n1 + n2;
+            
+            const allData = [
+                ...g1.map(v => ({ val: v, group: 1 })),
+                ...g2.map(v => ({ val: v, group: 2 }))
+            ];
+            allData.sort((a, b) => a.val - b.val);
+            let i = 0;
+            let tieSum = 0; 
+            while (i < N) {
+                let j = i;
+                while (j < N && allData[j].val === allData[i].val) j++;
+                const count = j - i;
+                const avgRank = (i + 1 + j) / 2;
+                for (let k = i; k < j; k++) allData[k].rank = avgRank;
+                if (count > 1) tieSum += (Math.pow(count, 3) - count);
+                i = j;
+            }
+            const R1 = allData.filter(d => d.group === 1).reduce((sum, d) => sum + d.rank, 0);
+            const U1 = R1 - (n1 * (n1 + 1)) / 2;
+            const muU = (n1 * n2) / 2;
+            const sigmaSqTerm1 = (n1 * n2) / 12;
+            const sigmaSqTerm2 = (N + 1) - (tieSum / (N * (N - 1)));
+            const sigmaU = Math.sqrt(sigmaSqTerm1 * sigmaSqTerm2);
+            let Z;
+            if (tail === 'greater') {
+                Z = (U1 - 0.5 - muU) / sigmaU;
+            } else if (tail === 'less') {
+                Z = (U1 + 0.5 - muU) / sigmaU;
+            } else {
+                Z = (Math.abs(U1 - muU) - 0.5) / sigmaU;
+                if (U1 < muU) Z = -Z; 
+            }
+            const p = getPFromZ(Z, tail === 'two-sided' ? 'two-sided' : (tail === 'greater' ? 'greater' : 'less'));
+            return {
+                name: "Mann-Whitney U Test",
+                desc: `Non-parametric test (${formatTail(tail)}) comparing ranks of ${name1} vs ${name2}.`,
+                stats: [
+                    { label: "U Statistic", value: U1 },
+                    { label: "Z Approximation", value: Z.toFixed(3) },
+                    { label: "Tie Correction", value: tieSum > 0 ? "Applied" : "None" }
+                ],
+                p: p,
+                alpha: 0.05,
+                apa: `Mann-Whitney U: Z = ${Z.toFixed(2)}, p = ${formatP(p)}`,
+                isNormal: false,
+                testStat: Z,
+                tail: tail
+            };
+        }
+
+        // --- RENDERING ---
+
+        function formatP(p) {
+            return p < 0.001 ? '< .001' : p.toFixed(3);
+        }
+
+        function renderResult(res) {
+            document.getElementById('res-test-name').innerText = res.name;
+            document.getElementById('res-test-desc').innerText = res.desc;
+            
+            const isSig = res.p < res.alpha;
+            const badge = document.getElementById('res-badge');
+            
+            if (isSig) {
+                badge.className = "self-start px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-green-100 text-green-800 border border-green-200 shadow-sm";
+                badge.innerText = "Significant";
+                document.getElementById('res-conclusion').innerHTML = `
+                    <p class="mb-1"><strong class="text-green-700">Reject Null Hypothesis.</strong></p>
+                    <p>Evidence supports the alternative hypothesis ($p < ${res.alpha}$).</p>
+                `;
+            } else {
+                badge.className = "self-start px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide bg-yellow-100 text-yellow-800 border border-yellow-200 shadow-sm";
+                badge.innerText = "Not Significant";
+                document.getElementById('res-conclusion').innerHTML = `
+                    <p class="mb-1"><strong class="text-gray-700">Fail to Reject Null Hypothesis.</strong></p>
+                    <p>Insufficient evidence for the alternative hypothesis ($p = ${res.p.toFixed(3)}$).</p>
+                `;
+            }
+
+            document.getElementById('res-stats-list').innerHTML = res.stats.map(s => `
+                <li class="flex justify-between items-center border-b border-indigo-100 pb-1 last:border-0">
+                    <span class="text-indigo-600 font-medium truncate w-1/2" title="${s.label}">${s.label}</span>
+                    <span class="font-mono font-bold text-gray-800">${s.value}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('res-criteria-list').innerHTML = `
+                <li class="flex justify-between items-center border-b border-gray-200 pb-1">
+                    <span class="text-gray-600">Hypothesis</span>
+                    <span class="font-mono font-bold">${formatTail(res.tail || 'two-sided')}</span>
+                </li>
+                <li class="flex justify-between items-center pt-1">
+                    <span class="text-gray-600">P-Value</span>
+                    <span class="font-mono font-bold ${isSig ? 'text-green-600' : 'text-red-500'}">${res.p.toFixed(4)}</span>
+                </li>
+            `;
+
+            currentResultAPA = res.apa;
+            document.getElementById('res-apa').innerText = res.apa;
+
+            renderViz(res);
+
+            document.getElementById('results-area').classList.remove('hidden');
+            document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
+            
+            if(window.MathJax) MathJax.typeset();
+        }
+
+        function copyAPA() {
+            const el = document.createElement('textarea');
+            el.value = currentResultAPA;
+            el.setAttribute('readonly', '');
+            el.style.position = 'absolute';
+            el.style.left = '-9999px';
+            document.body.appendChild(el);
+            el.select();
+            
+            try {
+                document.execCommand('copy');
+                const btn = document.querySelector('button[onclick="copyAPA()"]');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `<span class="text-green-600 font-bold">Copied!</span>`;
+                setTimeout(() => btn.innerHTML = originalText, 2000);
+            } catch (err) {
+                console.error("Copy failed", err);
+                alert("Could not copy automatically. Please copy the text manually.");
+            }
+            document.body.removeChild(el);
+        }
+
+        function renderViz(res) {
+            const container = document.getElementById('viz-panel');
+            const svgContainer = document.getElementById('viz-container');
+            
+            if (res.testStat === undefined || isNaN(res.testStat)) {
+                container.classList.add('hidden');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+
+            const width = 500;
+            const height = 180;
+            const margin = { bottom: 30, left: 20, right: 20 };
+            const groundY = height - margin.bottom;
+
+            const mapX = (z) => ((z + 4) / 8) * width;
+            const mapY = (pdf) => groundY - (pdf / 0.42) * groundY; 
+
+            // Generate Main Curve Points
+            let points = "";
+            for(let x = -4; x <= 4; x += 0.1) {
+                const y = jStat.normal.pdf(x, 0, 1);
+                points += `${mapX(x)},${mapY(y)} `;
+            }
+
+            // Helper for shaded area paths (polygon under curve)
+            function getShadedPath(zStart, zEnd) {
+                let d = `M ${mapX(zStart)} ${groundY} `;
+                for(let x = zStart; x <= zEnd; x += 0.05) {
+                    const y = jStat.normal.pdf(x, 0, 1);
+                    d += `L ${mapX(x)} ${mapY(y)} `;
+                }
+                d += `L ${mapX(zEnd)} ${mapY(jStat.normal.pdf(zEnd,0,1))} `;
+                d += `L ${mapX(zEnd)} ${groundY} Z`;
+                return d;
+            }
+
+            let critRegions = '';
+            let critLabels = '';
+            const tail = res.tail || 'two-sided';
+            
+            if (tail === 'two-sided') {
+                const crit = 1.96;
+                const pathLeft = getShadedPath(-4, -crit);
+                const pathRight = getShadedPath(crit, 4);
+                
+                critRegions = `
+                    <path d="${pathLeft}" fill="#fee2e2" stroke="none" opacity="0.8"/>
+                    <path d="${pathRight}" fill="#fee2e2" stroke="none" opacity="0.8"/>
+                `;
+                critLabels = `
+                     <text x="${mapX(crit) + 5}" y="${groundY - 10}" font-size="10" fill="#ef4444" font-weight="bold">Crit (±1.96)</text>
+                `;
+            } else if (tail === 'greater') {
+                const crit = 1.645;
+                const pathRight = getShadedPath(crit, 4);
+                critRegions = `
+                    <path d="${pathRight}" fill="#fee2e2" stroke="none" opacity="0.8"/>
+                `;
+                 critLabels = `
+                     <text x="${mapX(crit) + 5}" y="${groundY - 10}" font-size="10" fill="#ef4444" font-weight="bold">Crit (>1.645)</text>
+                `;
+            } else if (tail === 'less') {
+                const crit = -1.645;
+                const pathLeft = getShadedPath(-4, crit);
+                critRegions = `
+                    <path d="${pathLeft}" fill="#fee2e2" stroke="none" opacity="0.8"/>
+                `;
+                 critLabels = `
+                     <text x="${mapX(crit) - 60}" y="${groundY - 10}" font-size="10" fill="#ef4444" font-weight="bold">Crit (< -1.645)</text>
+                `;
+            }
+
+            let zVal = res.testStat;
+            if (zVal < -4) zVal = -4; 
+            if (zVal > 4) zVal = 4;
+            const zPx = mapX(zVal);
+            
+            svgContainer.innerHTML = `
+                <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" class="overflow-visible">
+                    <line x1="0" y1="${groundY}" x2="${width}" y2="${groundY}" stroke="#9ca3af" stroke-width="2"/>
+                    <text x="${width/2}" y="${height-5}" text-anchor="middle" font-size="11" fill="#6b7280">Standardized Test Statistic (Z/t)</text>
+                    <text x="0" y="${height-5}" text-anchor="start" font-size="10" fill="#9ca3af">-4SD</text>
+                    <text x="${width}" y="${height-5}" text-anchor="end" font-size="10" fill="#9ca3af">+4SD</text>
+
+                    ${critRegions}
+                    ${critLabels}
+
+                    <polyline points="${points}" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <line x1="${zPx}" y1="10" x2="${zPx}" y2="${groundY}" stroke="#10b981" stroke-width="3" stroke-dasharray="6,3"/>
+                    
+                    <g transform="translate(${zPx}, 5)">
+                        <rect x="-35" y="-15" width="70" height="20" rx="4" fill="#10b981" />
+                        <text x="0" y="-1" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Your Result</text>
+                        <polygon points="0,5 -5,1 -5,-1 5,-1 5,1" fill="#10b981" transform="translate(0,5)" />
+                    </g>
+                </svg>
+            `;
+        }
+
     </script>
 </body>
 </html>
